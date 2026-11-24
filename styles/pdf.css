@@ -72,22 +72,42 @@ pre code {
 
 table {
     width: 100%;
+    max-width: 100%;
+    table-layout: auto;
     border-collapse: collapse;
     margin: 1.2em 0;
-    font-size: 10.5pt;
+    font-size: 9pt;
+}
+
+thead {
+    display: table-header-group;
+}
+
+tr {
     page-break-inside: avoid;
 }
 
 th, td {
     border: 1px solid #e1e4e8;
-    padding: 8px;
+    padding: 6px 7px;
     text-align: left;
+    vertical-align: top;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 th {
     background-color: #f6f8fa;
     font-weight: bold;
     color: #24292e;
+}
+
+th code, td code {
+    white-space: normal;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    font-size: 8.2pt;
 }
 
 ul, ol {
