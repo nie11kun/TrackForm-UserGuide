@@ -10,6 +10,17 @@
     text-align: left !important;
 }
 
+.page-inner {
+    max-width: 920px;
+    padding: 20px 24px 40px 24px;
+}
+
+@media screen and (min-width: 1241px) {
+    .page-inner {
+        max-width: min(920px, calc(100% - 180px));
+    }
+}
+
 :root {
     /* 定义字体变量 */
     --base-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
@@ -36,7 +47,8 @@ html, body {
     line-height: 1.8;
     max-width: 920px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 8px 0 16px 0;
+    overflow-x: auto !important;
 }
 
 /* 段落字体设置 */
@@ -119,29 +131,55 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-/* 表格优化 */
+/* 表格优化：防右侧裁切 + 窄屏横向滚动 */
 .markdown-section table {
+    display: table;
     width: 100%;
+    max-width: 100%;
+    table-layout: auto;
     border-collapse: collapse;
     margin: 1.2em 0;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .markdown-section table th {
     background-color: #f3f6fa;
     font-weight: 600;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .markdown-section table th,
 .markdown-section table td {
+    min-width: 0;
+    padding: 8px 10px;
     vertical-align: top;
-    line-height: 1.65;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
-.markdown-section table th:first-child,
-.markdown-section table td:first-child {
+.markdown-section table th code,
+.markdown-section table td code {
+    white-space: normal;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.markdown-section table code:before,
+.markdown-section table code:after {
+    content: none;
+}
+
+/* 仅对 2 列 / 3 列键值对表格保留首列最小宽度，避免多列表格被撑爆 */
+.markdown-section table th:first-child:nth-last-child(2),
+.markdown-section table td:first-child:nth-last-child(2) {
     min-width: 135px;
+}
+
+.markdown-section table th:first-child:nth-last-child(3),
+.markdown-section table td:first-child:nth-last-child(3) {
+    min-width: 105px;
 }
 
 /* 引用块优化 */
@@ -182,9 +220,31 @@ body {
 
 /* 响应式优化 */
 @media screen and (max-width: 768px) {
+    .page-inner {
+        padding: 15px 15px 30px 15px;
+    }
     .markdown-section {
-        padding: 15px;
+        padding: 6px 0 12px 0;
         font-size: 15px;
+    }
+    .markdown-section table {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        font-size: 13.5px;
+    }
+    .markdown-section table th,
+    .markdown-section table td {
+        min-width: 84px;
+        padding: 6px 8px;
+    }
+    .markdown-section table th:first-child:nth-last-child(2),
+    .markdown-section table td:first-child:nth-last-child(2),
+    .markdown-section table th:first-child:nth-last-child(3),
+    .markdown-section table td:first-child:nth-last-child(3) {
+        min-width: 96px;
     }
     .book-summary ul.summary li a {
         padding: 10px 15px;
