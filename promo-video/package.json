@@ -1,0 +1,10 @@
+{
+  "name": "trackform-promo-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TrackForm 9:16 vertical promotional video rendered with Three.js",
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}
