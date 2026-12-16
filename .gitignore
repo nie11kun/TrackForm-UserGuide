@@ -41,6 +41,9 @@ pids
 __pycache__/
 *.py[cod]
 .venv/
+venv/
+.pytest_cache/
+*.egg-info/
 
 
 ### Windows ###
@@ -57,4 +60,27 @@ $RECYCLE.BIN/
 *.msm
 *.msp
 *.lnk
+
+### Editors / IDE ###
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+### Promo Video (generated meshes, audio, renders, QA & copied assets) ###
+promo-video/data/*.bin
+promo-video/data/*.wav
+promo-video/data/*.mp3
+promo-video/data/*_meta.json
+promo-video/data/curves_data.json
+promo-video/data/timeline.json
+promo-video/data/_audio_tmp/
+promo-video/data/_qa/
+promo-video/data/_render_chunks/
+promo-video/app/fonts/
+promo-video/app/assets/
+promo-video/output/*.mp4
+promo-video/output/*.mov
+promo-video/output/*.png
 
