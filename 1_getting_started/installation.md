@@ -4,7 +4,7 @@
 
 ## 1. 软件安装
 
-TrackForm 提供标准的 Windows 64 位安装包（如 `TrackForm-2.0.0-win64.msi` 或对应授权版安装包）。
+TrackForm 提供标准的 Windows 64 位安装包（如 `TrackForm-2.1.0-win64.msi` 或对应授权版安装包），自 v2.1.0 起采用全新的超椭圆（Squircle）现代应用图标，并全面优化高分屏（2K / 4K）悬停示意图缩放与跨平台（Windows / macOS）界面体验。
 
 ### 安装步骤
 

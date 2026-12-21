@@ -38,9 +38,9 @@ from trackform.arc_tool import (
     round_arc, seat_ball, table1_check, table1_constants, table2_from_equation,
 )
 from trackform.dxf_export import export_arc_dxf, export_dxf, export_part_dxf
-from trackform.envelope import arc_r, compute_profile, overcut_check, phi_range, simulate_section, tool_frame
+from trackform.envelope import arc_r, compute_profile, phi_range, tool_frame, verify_groove
 from trackform.geometry import (
-    ARC_FIT, AUDIT_GOALS, BASIC_END, Params, SECTION_TYPES, SOLVE_MODES, TABLE_BASIS, TILT_SIDES,
+    ARC_FIT, AUDIT_GOALS, BASIC_END, PCD_PLANES, Params, SECTION_TYPES, SOLVE_MODES, TABLE_BASIS, TILT_SIDES,
 )
 from trackform.plots import PlotsMixin
 from trackform.scene3d import REF_TRACK, TRACK, build_scene
@@ -48,10 +48,10 @@ from trackform.styles import S
 from trackform.track import WORKPIECE, WORKPIECES
 from trackform.view3d import AZIM0, ELEV0, KIND_COLORS, base_colors, tool_matrix
 from trackform.workshape import part_view, pose_view, workshape
-from tools.make_icon import draw as draw_app_icon
 
 _REV_MAP = {
     "workpiece": {v: k for k, v in WORKPIECES.items()},
+    "pcd_plane": {v: k for k, v in PCD_PLANES.items()},
     "section_type": {v: k for k, v in SECTION_TYPES.items()},
     "solve_mode": {v: k for k, v in SOLVE_MODES.items()},
     "tilt_side": {v: k for k, v in TILT_SIDES.items()},
@@ -131,8 +131,12 @@ class DummyHost(PlotsMixin):
     def __init__(self, params: Params):
         self.params = params
         self.prof = compute_profile(params)
-        _, self._gap = overcut_check(self.prof, n_t=401, n_phi=601)
-        sim_y, ug, ud, dev, (yn, un) = simulate_section(self.prof, n_y=121, n_phi=1201, normal_points=True)
+        ver = verify_groove(self.prof, n_s=101, n_phi=1201, n_t_oc=401, n_phi_oc=601)
+        self._ver = ver
+        self._gap = ver.gap
+        self._ub = ver.bottom_max_under
+        sim_y, ug, ud, dev = ver.sim_full
+        yn, un = ver.normal_full
         self._sim_y, self._ug, self._ud, self._dev = sim_y, ug, ud, dev
         self._seat = self._sim_seat = seat_ball(yn, un, params.rb, params.allowance)
 
@@ -213,7 +217,8 @@ def build_covers():
 
     draw.rectangle([0, 0, W, 18], fill=(46, 134, 222))
 
-    icon = draw_app_icon().resize((460, 460), Image.LANCZOS)
+    icon_path = os.path.join(TRACKFORM_ROOT, "trackform", "resources", "icons", "default", "icon.png")
+    icon = Image.open(icon_path).convert("RGBA").resize((460, 460), Image.LANCZOS)
     img.paste(icon, ((W - 460) // 2, 200), icon)
 
     font_path = r"C:\Windows\Fonts\msyhbd.ttc"
@@ -292,12 +297,12 @@ def build_tipfig_images():
     ch3_dir = ensure_dir(os.path.join(GUIDE_ROOT, "3_advanced_params", "resources"))
 
     basic_keys = [
-        "workpiece", "ball_d", "pcd", "track_offset", "skew_angle",
+        "workpiece", "ball_d", "pcd_plane", "pcd", "track_offset", "skew_angle",
         "section_type", "solve_mode", "pressure_angle", "conformity", "clearance",
         "ellipse_a", "ellipse_b", "ellipse_uc", "gothic_r",
         "points_file", "points_tol", "allowance",
         "setting_angle",
-        "sphere_d", "width", "sphere_center_h",
+        "sphere_d", "width", "sphere_center_h", "mouth_chamfer", "mouth_angle",
     ]
     adv_keys = [
         ("tip_z", "tip_tip_z.png"),
@@ -308,6 +313,7 @@ def build_tipfig_images():
         ("gauge_length", "tip_gauge_length.png"),
         ("tilt_side", "tip_tilt_side.png"),
         ("bore_d", "tip_bore_d.png"),
+        ("n_tracks", "tip_n_tracks.png"),
         ("clearance_min", "tip_clearance_limits.png"),
         ("span_min", "tip_span_limits.png"),
         ("alpha_tol_lo", "tip_alpha_limits.png"),
@@ -379,22 +385,22 @@ def build_ch1_images():
     ax.text(190, 114, "基本参数", color="#0f172a", fontsize=9, fontweight="bold", ha="center", va="center")
 
     groups_preview = [
-        ("① 钢球与球道轨迹", [("工件类型", "星形套（固定节）  [v]", ""), ("钢球直径 Dw", "19.844", "mm"), ("节圆直径 PCD", "62.464", "mm"), ("球道偏移 e", "4.27", "mm")]),
+        ("① 钢球与球道轨迹", [("工件类型", "星形套（固定节）  [v]", ""), ("钢球直径 Dw", "19.844", "mm"), ("PCD 基准面", "球面中心 O  [v]", ""), ("节圆直径 PCD", "62.464", "mm"), ("球道偏移 e", "4.27", "mm")]),
         ("② 球道法向截面", [("截面类型", "椭圆  [v]", ""), ("定义方式", "给定相似度  [v]", ""), ("接触角 α", "42.0", "°"), ("相似度 k", "1.04", ""), ("法向余量", "0.0", "mm")]),
         ("③ 刀具安装", [("切入角 β", "36.0", "°")]),
         ("④ 工件外形", [("外球面直径", "61.113", "mm"), ("工件宽度 W", "23.1", "mm"), ("球心至端面 H", "13.31", "mm")]),
     ]
-    yy = 125
+    yy = 123
     for gtitle, rows in groups_preview:
-        h_box = 18 + len(rows) * 19
+        h_box = 16 + len(rows) * 18
         ax.add_patch(Rectangle((24, yy), 332, h_box, fc="#f8fafc", ec="#cbd5e1", lw=0.8))
-        ax.text(32, yy + 10, gtitle, color="#1f5fa8", fontsize=8.4, fontweight="bold", va="center")
+        ax.text(32, yy + 9, gtitle, color="#1f5fa8", fontsize=8.3, fontweight="bold", va="center")
         for idx, (lbl, val, unit) in enumerate(rows):
-            ry = yy + 24 + idx * 19
-            ax.text(32, ry, lbl, color="#334155", fontsize=8.3, va="center")
-            ax.add_patch(Rectangle((146, ry - 7.5), 169, 15, fc="white", ec="#94a3b8", lw=0.7))
-            ax.text(152, ry, val, color="#0f172a", fontsize=8.2, va="center")
-            ax.text(322, ry, unit, color="#64748b", fontsize=7.9, va="center")
+            ry = yy + 22 + idx * 18
+            ax.text(32, ry, lbl, color="#334155", fontsize=8.1, va="center")
+            ax.add_patch(Rectangle((146, ry - 7.0), 169, 14, fc="white", ec="#94a3b8", lw=0.7))
+            ax.text(152, ry, val, color="#0f172a", fontsize=8.0, va="center")
+            ax.text(322, ry, unit, color="#64748b", fontsize=7.8, va="center")
         yy += h_box + 4
 
     ax.add_patch(Rectangle((24, yy + 2), 332, 23, fc="#e2e8f0", ec="#94a3b8", lw=0.8))
@@ -430,10 +436,10 @@ def build_ch1_images():
         ("■ 二、精确刀具廓形【理论值】", "#1f4e79"),
         ("  刀头最大直径：20.2768   单调/过切校验 OK", "#15803d"),
         ("■ 三、精确刀具切出的球道【实际值·仿真】", "#1f4e79"),
-        ("  实际顶隙：0.0287 OK  实际接触角：41.982° OK  实际 PCD OK", "#15803d"),
+        ("  全区域覆盖 100.0% 完整   实际接触角：41.996° OK", "#15803d"),
         ("■ 四、圆弧近似刀具：单圆弧，拟合精确廓形", "#1f4e79"),
-        ("  R：12.3600  截面偏差：3.78 μm 合格", "#15803d"),
-        ("  实际顶隙：0.0347 OK  实际接触角：41.905° OK  实际 PCD OK", "#15803d"),
+        ("  R：12.3600  截面偏差：3.75 μm 合格  边缘：2.03 μm", "#15803d"),
+        ("  实际顶隙：0.0347 OK  实际接触角：41.893° OK  实际 PCD OK", "#15803d"),
     ]
     for i, (ltxt, col) in enumerate(res_lines):
         ax.text(26, 701 + i * 16.5, ltxt, color=col, fontsize=7.5,
@@ -442,13 +448,13 @@ def build_ch1_images():
     # ⑤ 右侧图形页签区（7 大页签）
     ax.add_patch(Rectangle((372, 78), 1060, 824, fc="white", ec="#9fb0c4", lw=1.2))
     tab_names = [
-        ("精确刀具廓形", 104),
-        ("球道设计截面", 104),
-        ("工件轴向剖面", 104),
-        ("加工姿态", 78),
-        ("精确刀具反向仿真", 128),
-        ("圆弧近似刀具", 104),
-        ("三维演示", 82),
+        ("精确刀具", 96),
+        ("圆弧刀具", 96),
+        ("球道截面", 96),
+        ("工件剖面", 96),
+        ("反向仿真", 96),
+        ("加工姿态", 96),
+        ("三维演示", 96),
     ]
     tx = 374
     for idx, (tname, tw) in enumerate(tab_names):
@@ -471,7 +477,7 @@ def build_ch1_images():
 
     badges = [
         ("① 顶部菜单栏", 430, 58, "left"),
-        ("② 输入参数区（46 项，含悬停示意图）", 105, 91, "left"),
+        ("② 输入参数区（50 项，含悬停示意图）", 105, 91, "left"),
         ("③ 计算与导出按钮区", 120, 517, "left"),
         ("④ 计算结果区（置顶结论+5分块）", 92, 677, "left"),
         ("⑤ 七大图形页签（Ctrl+1~7，含三维演示）", 1425, 95, "right"),
@@ -930,35 +936,35 @@ def build_ch4_images():
         ("note", "理论值 = 按图纸参数算出的设计值；实际值 = 反向仿真：刀具沿球道运动后实际切出的球道", "", "", ""),
         ("head", "■ 一、球道截面设计【理论值】", "", "", ""),
         ("row", "截面 / 工件类型", "椭圆（给定相似度）", "", "星形套（固定节）"),
-        ("row", "钢球中心轨迹半径 Rp", "31.5225", "", ""),
-        ("row", "椭圆半轴 a(横向)", "10.1762   b(径向) = 10.6436", "", "椭圆中心高 uc = +0.6929"),
-        ("row", "接触角 α", "42.000°", "", "公差 -2/+2°，实际接触角应在 40.000 ~ 44.000"),
-        ("row", "相似度", "1.0400", "", ""),
-        ("row", "顶隙", "0.0287", "OK", "图纸 0.019 ~ 0.04"),
-        ("row", "接触角跨距", "13.2782", "", "未给范围，不校验"),
+        ("row", "钢球中心轨迹半径 Rp", "31.5225", "", "O面 Ø62.464；O'面 Ø63.0450"),
+        ("row", "椭圆半轴 a / b / uc", "10.1762 / 10.6436 / +0.6929", "", "距球道底 10.6436"),
+        ("row", "接触角 α / 相似度", "42.000° / 1.0400", "", "公差 -2/+2°（40.000~44.000）"),
+        ("row", "顶隙 / 接触角跨距", "0.0287 / 13.2782", "OK", "图纸 0.019 ~ 0.04 / 未给范围"),
         ("head", "■ 二、精确刀具廓形【理论值】", "", "", ""),
         ("row", "接触段 r / z（到球道边缘）", "r: 7.9269 ~ 10.1209", "", "z: 0.0310 ~ 6.0205"),
-        ("row", "边缘延伸", "0.3 mm", "", "在 z = 0.0310 外继续到 z = -0.1747（r 10.1384）"),
-        ("row", "刀头最大直径 / 刀尖高度", "20.2768（含边缘延伸）", "", "刀尖高度 9.922"),
-        ("row", "廓形单调 / 过切校验", "最小间隙 4.21e-07", "OK", "< 0 为过切"),
+        ("row", "边缘延伸", "0.3 mm", "", "在 z = 0.0310 外继续到 z = -0.1747"),
+        ("row", "刀头最大直径 / 刀尖高度", "20.2768 / 9.922", "", "接触段最高点（不截断）6.0205"),
+        ("row", "廓形单调 / 过切校验", "是 / 最小间隙 2.37e-07", "OK", "< 0 为过切"),
         ("head", "■ 三、精确刀具切出的球道【实际值·仿真】", "", "", ""),
-        ("row", "最大过切 / 侧面欠切", "0.00e+00 / 1.59e-05", "OK", "球道底欠切 0.0000（顶隙区）"),
+        ("row", "全区域覆盖（底→工作面）", "100.0%", "完整", "共 201 点（未切到 0 点）"),
+        ("row", "最大过切 / 球道底欠切", "0.00e+00 / 0.0000", "OK", "未截断，顶隙区"),
+        ("row", "侧面偏差 / 边缘区偏差", "2.40e-05 / 2.74e-05", "OK", "底→侧面→工作面全覆盖"),
         ("sub", "● 钢球放进切出的球道（实际落座）", "", "", ""),
-        ("row", "实际顶隙 / 实际接触角", "0.0287 / 41.982°", "OK", "图纸 0.019~0.04 / 40~44°"),
+        ("row", "实际顶隙 / 实际接触角", "0.0287 / 41.996°", "OK", "图纸 0.019~0.04 / 40~44°"),
         ("row", "实际 PCD", "62.4640", "OK", "偏差 +0.0 μm；图纸 62.454 ~ 62.474"),
         ("head", "■ 四、圆弧近似刀具：单圆弧，拟合精确廓形（取整到 3 位，磨刀尺寸）", "", "", ""),
         ("row", "圆弧半径 R / 圆心", "R = 12.3600", "", "圆心 径向 -2.1920 / 轴向 +1.0710"),
         ("row", "圆柱直径 / 刀尖直径", "Ø20.3360 / Ø15.7952", "", "刀尖端面 z = 6.0683"),
         ("sub", "● 刃口分段（z 沿刀轴）与刀尖延伸", "", "", ""),
-        ("row", "圆弧过渡 / 边缘延伸 / 接触段", "-1.071 ~ -0.175 ~ 0.031 ~ 6.068", "", "刀尖延伸 0.000（最多可至 z=11.093）"),
+        ("row", "圆弧过渡 / 边缘延伸 / 接触段", "-1.071 ~ -0.175 ~ 0.031 ~ 6.068", "", "刀尖延伸 0.000（最多至 z=11.093）"),
         ("sub", "● 该刀具切出的球道【实际值·仿真】", "", "", ""),
-        ("row", "与设计截面偏差", "3.78 μm", "合格", "轮廓度 ±10"),
-        ("row", "实际顶隙 / 实际接触角", "0.0347 / 41.905°", "OK", "图纸 0.019~0.04 / 40~44°"),
+        ("row", "与设计截面 / 边缘区偏差", "3.75 μm / 2.03 μm", "合格", "轮廓度 ±10"),
+        ("row", "三维过切校验 最小间隙", "-3.78 μm", "OK", "允许 ≥ -10 μm"),
+        ("row", "实际顶隙 / 实际接触角", "0.0347 / 41.893°", "OK", "图纸 0.019~0.04 / 40~44°"),
         ("row", "实际 PCD", "62.4685", "OK", "偏差 +4.5 μm；图纸 62.454 ~ 62.474"),
         ("head", "■ 五、轮廓方程常数 Table 1（拟合值）", "", "", ""),
         ("row", "C1 ~ C5", "2.19160 / -25.50227 / -18.52849", "", "C4 = -19.59946, C5 = 1.07098"),
-        ("row", "C6 ~ C10", "-21.56794 / 650.36593 / -6.06824", "", "C9 = 1.07098, C10 = 152.76417"),
-        ("row", "常数自检", "0.10 μm", "OK", "由常数还原的轮廓与基本轮廓的最大偏差（应 < 1 μm）"),
+        ("row", "C6 ~ C10 / 常数自检", "-21.56794 ... 152.76417", "OK", "常数自检 0.10 μm（< 1 μm）"),
     ]
     zebra = 0
     for idx, (kind, c1, c2, c3, c4) in enumerate(rows_normal):
@@ -986,11 +992,11 @@ def build_ch4_images():
 
     brackets = [
         (78, 140, "■ 顶部：校验结论汇总", "自动汇总整份报告的合格状态；若有超差或异常项，\n在此处集中标红列出，一眼看清是否全部通过", "#15803d"),
-        (148, 310, "■ 一、球道截面设计【理论值】", "工件类型、理论截面几何尺寸与轨迹半径 Rp，\n给出接触角公差带并校验理论顶隙、接触角跨距", "#1f6fd1"),
-        (318, 424, "■ 二、精确刀具廓形【理论值】", "区分接触段与边缘延伸段，检验廓形无自交、无过切", "#9333ea"),
-        (432, 540, "■ 三、精确刀具切出的球道【实际值·仿真】", "反向仿真包络切出球道（有余量时先退回余量），\n校验实际顶隙、实际接触角、实际跨距与实际 PCD", "#0284c7"),
-        (548, 764, "■ 四、圆弧近似刀具与刃口分段/落座审核", "给出圆弧磨刀尺寸、刃口四分段范围与刀尖延伸量，\n并校验圆弧刀切出球道的轮廓偏差及钢球落座指标", "#d97706"),
-        (772, 872, "■ 五、轮廓方程常数 Table 1", "单圆弧刀具对应的客户图纸 Table 1 常数 C1~C10\n及参数方程还原自检（多段圆弧时提示不适用）", "#2f5d8c"),
+        (148, 286, "■ 一、球道截面设计【理论值】", "工件类型、理论截面尺寸与 Rp（同时列 O/O' 平面 Ø），\n给出接触角公差带并校验理论顶隙、接触角跨距", "#1f6fd1"),
+        (294, 400, "■ 二、精确刀具廓形【理论值】", "含接触段最高点（不截断时），截断但顶隙合格给橙色提醒，\n检验廓形无自交、无过切", "#9333ea"),
+        (408, 560, "■ 三、精确刀具切出的球道【实际值·仿真】", "全区域覆盖（底→工作面）、侧面与边缘区偏差，\n校验实际顶隙、实际接触角、跨距、实际 PCD 与刀颈干涉", "#0284c7"),
+        (568, 800, "■ 四、圆弧近似刀具与刃口分段/落座审核", "给出圆弧磨刀尺寸、刃口四分段与刀尖延伸量，\n含边缘区偏差、三维过切校验与钢球落座审核", "#d97706"),
+        (808, 878, "■ 五、轮廓方程常数 Table 1", "单圆弧刀具对应的客户图纸 Table 1 常数 C1~C10\n及参数方程还原自检（多段圆弧时提示不适用）", "#2f5d8c"),
     ]
     for y1, y2, btitle, bdesc, col in brackets:
         ym = (y1 + y2) / 2
@@ -1014,30 +1020,30 @@ def build_ch4_images():
             color="white", fontsize=9.8, fontweight="bold", va="center")
 
     warns_demo = [
-        ("顶部汇总：■ 校验结论（自动收集下方所有标红项，置顶提示）",
+        ("顶部汇总：■ 校验结论（自动收集下方所有标红项，置顶提示；橙色提醒不计入报错）",
          "共 2 项需要注意（下方各小节中同样标红）\n"
          "  · 四、圆弧近似刀具：与设计截面偏差 292.62 μm  超差!（轮廓度 ±50）\n"
-         "  · 四、圆弧近似刀具：实际接触角 53.240°  超出范围!（图纸 38.5 ~ 45.5）",
-         "作用：无需向下翻找，计算完成后第一眼就能在顶部看到所有超差或异常项及所在分块。"),
-        ("报警情形 A：刀尖高度截断切削刃 / 刀尖延伸受限",
-         "刀尖高度 5.5 低于接触段最高点 6.0205：切削刃被截掉，球道底欠切 0.0152，实际顶隙 0.0135 低于下限！\n"
-         "刀尖延伸：0.125  未全部做到（刀尖延伸设定 0.5，受刀尖高度限制，只延伸了 0.125）",
-         "解决办法：按提示将【刀尖高度】调大（高于接触段最高点或所需的刀尖延伸终点）。"),
-        ("报警情形 B：实际落座的顶隙 / 接触角 / 跨距 / 实际 PCD 超出图纸范围",
-         "实际接触角：45.820°  超出范围!（图纸 40 ~ 44）   实际 PCD：62.4820  超出范围!（偏差 +18.0 μm；图纸 62.454 ~ 62.474）\n"
-         "审核项未全部满足：当前按“贴合设计截面”优化（审核范围为软约束）。只按审核项验收时，可把“审核优化目标”改为“审核范围硬约束”",
-         "解决办法：核对基本参数与【校验范围】公差；若为单圆弧按审核优化，可将【审核优化目标】切换为“审核范围硬约束”或“审核范围中值”。"),
-        ("报警情形 C：双圆弧(尖底)截面直接用单圆弧“拟合精确廓形”或点表曲率异常",
-         "双圆弧截面的刀具有凸转凹的拐点，单圆弧精确拟合做不出：请把“圆弧段数”设为 2 或 3，或把“单圆弧求法”设为“按审核优化”\n"
-         "点表截面在球道底至接触点之间曲率异常起伏（或出现反向弯曲/凸起），钢球未与截面贴合，请核对顶隙/点表！",
-         "解决办法：双圆弧截面请选择 2~3 段相切圆弧或单圆弧“按审核优化”；点表截面请核对顶隙与点表精度。"),
+         "  · 四、圆弧近似刀具：三维过切校验 最小间隙 -124.5 μm  过切!（允许 ≥ -50 μm）",
+         "作用：无需向下翻找，计算完成后第一眼就能在顶部看到所有超差或异常项及所在分块。", "#fff5f5", "#fca5a5", HL),
+        ("橙色提醒（合格但需留意，不计入顶部报错汇总）：刀尖截断但实际顶隙仍合格",
+         "提醒：刀尖高度 10.5 低于接触段最高点 30.818，切削刃 z = 10.5 ~ 30.818 一段被截掉（只切球道底窄条）。\n"
+         "球道底欠切 0.0070，实际顶隙 0.0769（下限 0.02，余量 0.0569）；钢球接触的侧面不受影响。",
+         "说明：如 VL10000A / AC10000 双圆弧截面常见此橙色提醒，实际顶隙合格即可放心使用。", "#fffbeb", "#fcd34d", "#b0560f"),
+        ("红色报警 A：全区域覆盖不完整 / 边缘漏切 / 三维过切",
+         "有 N 个截面点未切到或偏差超 ±2 mm（底 / 侧面 / 近球面边缘）！\n"
+         "近球面/工作面边缘区偏差：偏大! / 超差!   三维过切校验 最小间隙：过切!",
+         "解决办法：核对刀尖高度、边缘延伸、切入角与圆弧段数；确认球道边缘是否被完整覆盖。", "#fff5f5", "#fca5a5", HL),
+        ("红色报警 B：实际落座超限 / 单圆弧双圆弧不适用 / 刀尖延伸受限",
+         "实际接触角 / 实际 PCD 超出范围!   刀尖延伸：未全部做到（受刀尖高度限制）\n"
+         "双圆弧截面的刀具有凸转凹的拐点，单圆弧精确拟合做不出：请改用 2~3 段圆弧或“按审核优化”！",
+         "解决办法：核对校验范围；单圆弧按审核优化可切“审核范围硬约束/中值”；刀尖延伸受限时调大刀尖高度。", "#fff5f5", "#fca5a5", HL),
     ]
-    for i, (wtitle, wred, wfix) in enumerate(warns_demo):
+    for i, (wtitle, wred, wfix, bgc, ec_c, tcol) in enumerate(warns_demo):
         y0 = 56 + i * 124
-        ax.add_patch(Rectangle((28, y0), 1024, 114, fc="#fff5f5", ec="#fca5a5", lw=1))
-        ax.text(40, y0 + 18, wtitle, color="#1e293b", fontsize=9.2, fontweight="bold", va="center")
-        ax.text(40, y0 + 54, wred, color=HL, fontsize=8.0, fontweight="bold", va="center", linespacing=1.35)
-        ax.text(40, y0 + 96, wfix, color="#15803d", fontsize=8.4, va="center")
+        ax.add_patch(Rectangle((28, y0), 1024, 114, fc=bgc, ec=ec_c, lw=1.1))
+        ax.text(40, y0 + 18, wtitle, color="#1e293b", fontsize=9.1, fontweight="bold", va="center")
+        ax.text(40, y0 + 54, wred, color=tcol, fontsize=8.0, fontweight="bold", va="center", linespacing=1.35)
+        ax.text(40, y0 + 96, wfix, color="#15803d", fontsize=8.3, va="center")
     save_fig(fig, os.path.join(res, "result_panel_warnings.png"), dpi=160, pad=0.02)
 
     # 5.3 单圆弧近似刀具尺寸标注与 Table 1/2 工程用途对应图 (table1_geometry_map.png)
@@ -1157,7 +1163,7 @@ def _render_scene_gl(r_ctx, sc, mode="cut", u=0.55, elev=ELEV0, azim=AZIM0, zoom
                 elev = float(np.degrees(np.arcsin(np.clip(pp[2], -1, 1))))
                 azim = float(np.degrees(np.arctan2(pp[1], pp[0])))
     else:
-        sk = sc.ball_s_at(u)
+        sk = sc.ball_s_at(u, 1)
         V = w_mesh.cut[dyn]
         g4 = gid4[dyn]
         dsums = stat_sums + gl3d.normal_sums(V, g4, m)
@@ -1499,12 +1505,12 @@ def build_ch7_8_9_images():
             ("展开计算结果窗口", ""),
             ("展开 / 折叠高级参数", ""),
             ("---", ""),
-            ("精确刀具廓形", "Ctrl+1"),
-            ("球道设计截面", "Ctrl+2"),
-            ("工件轴向剖面", "Ctrl+3"),
-            ("加工姿态", "Ctrl+4"),
-            ("精确刀具反向仿真", "Ctrl+5"),
-            ("圆弧近似刀具", "Ctrl+6"),
+            ("精确刀具", "Ctrl+1"),
+            ("圆弧刀具", "Ctrl+2"),
+            ("球道截面", "Ctrl+3"),
+            ("工件剖面", "Ctrl+4"),
+            ("反向仿真", "Ctrl+5"),
+            ("加工姿态", "Ctrl+6"),
             ("三维演示", "Ctrl+7"),
         ]),
         ("帮助(H)", [
@@ -1569,6 +1575,42 @@ def build_ch7_8_9_images():
           f"c={ev_aud.seat.clearance:.4f}, alpha={ev_aud.seat.alpha:.3f}, span={ev_aud.seat.span:.4f}, "
           f"shift={ev_aud.seat.shift*1000:+.1f}um, pcd={h_ac_audit.params.pcd_actual(ev_aud.seat.shift):.4f}, "
           f"C1..10={[f'{C_aud[i]:.5f}' for i in range(1, 11)]}, chk={h_ac_audit.table['check']*1000:.2f}um")
+
+    # 8.3.5 案例五：AC2600i 钟形壳（开口倒角 + O' 基准面）与 VL10000A 斜球道双圆弧
+    print("  [..] 正在生成案例五 AC2600i 与 VL10000A 实战配图...")
+    h_ac26 = DummyHost(load_example_params("AC2600i_钟形壳_参数.json"))
+    h_ac26._plot_part()
+    h_ac26._plot_pose()
+    tmp_26p = os.path.join(tempfile.gettempdir(), "ac26_part_tmp.png")
+    tmp_26q = os.path.join(tempfile.gettempdir(), "ac26_pose_tmp.png")
+    h_ac26.figs["part"][0].savefig(tmp_26p, dpi=150, facecolor="white", bbox_inches="tight", pad_inches=0.04)
+    h_ac26.figs["pose"][0].savefig(tmp_26q, dpi=150, facecolor="white", bbox_inches="tight", pad_inches=0.04)
+    im_26p, im_26q = Image.open(tmp_26p), Image.open(tmp_26q)
+    fig = Figure(figsize=(13.6, 5.5), dpi=150)
+    ax_p = fig.add_axes([0.01, 0.02, 0.48, 0.90])
+    ax_q = fig.add_axes([0.51, 0.02, 0.48, 0.90])
+    ax_p.imshow(im_26p); ax_p.axis("off")
+    ax_p.set_title("① AC2600i 钟形壳轴向剖面（O' 基准面 B-B Ø57.557 + 7.4×47° 开口倒角）", fontsize=9.6, fontweight="bold", color="#1f4e79")
+    ax_q.imshow(im_26q); ax_q.axis("off")
+    ax_q.set_title("② AC2600i 加工姿态与刀颈允许直径（β=36°，最窄 Ø19.0 ≥ 刀头 Ø18.78）", fontsize=9.6, fontweight="bold", color="#1f4e79")
+    save_fig(fig, os.path.join(res8, "case5_ac2600i_part_pose.png"), dpi=150, pad=0.04)
+
+    h_vl = DummyHost(load_example_params("VL10000A_星型套_参数.json"))
+    h_vl._plot_tool()
+    h_vl._plot_arc()
+    tmp_vlt = os.path.join(tempfile.gettempdir(), "vl_tool_tmp.png")
+    tmp_vla = os.path.join(tempfile.gettempdir(), "vl_arc_tmp.png")
+    h_vl.figs["tool"][0].savefig(tmp_vlt, dpi=140, facecolor="white", bbox_inches="tight", pad_inches=0.04)
+    h_vl.figs["arc"][0].savefig(tmp_vla, dpi=140, facecolor="white", bbox_inches="tight", pad_inches=0.04)
+    im_vlt, im_vla = Image.open(tmp_vlt), Image.open(tmp_vla)
+    fig = Figure(figsize=(14.0, 5.4), dpi=150)
+    ax_t = fig.add_axes([0.01, 0.02, 0.42, 0.90])
+    ax_a = fig.add_axes([0.44, 0.02, 0.55, 0.90])
+    ax_t.imshow(im_vlt); ax_t.axis("off")
+    ax_t.set_title("① VL10000A 精确刀具（tip_z=10.5 截断红点线 + × 标记，顶隙仍合格）", fontsize=9.3, fontweight="bold", color="#1f4e79")
+    ax_a.imshow(im_vla); ax_a.axis("off")
+    ax_a.set_title("② VL10000A 3 段相切圆弧刀具（偏差 7.08 μm，接触角 41.074° OK）", fontsize=9.3, fontweight="bold", color="#1f4e79")
+    save_fig(fig, os.path.join(res8, "case5_vl10000a_tool_arc.png"), dpi=150, pad=0.04)
 
     # 8.4 第 9 章故障排除：钢球未与截面贴合 vs 干涉 vs 正常贴合三联图 (err_ball_gap_mismatch.png)
     fig = Figure(figsize=(11.5, 3.8), dpi=160)
