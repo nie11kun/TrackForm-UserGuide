@@ -337,7 +337,7 @@
                 <a href="../5_tabs_charts/tab1_tool.html">
             
                     
-                    精确刀具廓形
+                    精确刀具
             
                 </a>
             
@@ -345,12 +345,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab2_section.html">
+        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab6_arc.html">
+            
+                <a href="../5_tabs_charts/tab6_arc.html">
+            
+                    
+                    圆弧刀具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab2_section.html">
             
                 <a href="../5_tabs_charts/tab2_section.html">
             
                     
-                    球道设计截面
+                    球道截面
             
                 </a>
             
@@ -358,25 +371,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab3_part.html">
+        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab3_part.html">
             
                 <a href="../5_tabs_charts/tab3_part.html">
             
                     
-                    工件轴向剖面
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab4_pose.html">
-            
-                <a href="../5_tabs_charts/tab4_pose.html">
-            
-                    
-                    加工姿态
+                    工件剖面
             
                 </a>
             
@@ -389,7 +389,7 @@
                 <a href="../5_tabs_charts/tab5_sim.html">
             
                     
-                    精确刀具反向仿真
+                    反向仿真
             
                 </a>
             
@@ -397,12 +397,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab6_arc.html">
+        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab4_pose.html">
             
-                <a href="../5_tabs_charts/tab6_arc.html">
+                <a href="../5_tabs_charts/tab4_pose.html">
             
                     
-                    圆弧近似刀具
+                    加工姿态
             
                 </a>
             
@@ -584,6 +584,19 @@
             
         </li>
     
+        <li class="chapter " data-level="1.9.5" data-path="case5_outer_and_vl.html">
+            
+                <a href="case5_outer_and_vl.html">
+            
+                    
+                    案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -711,7 +724,7 @@
 <h2 id="二、第一步：载入-ac10000星形套参数-并核对双圆弧理论截面">二、第一步：载入 <code>AC10000_星形套_参数</code> 并核对双圆弧理论截面</h2>
 <ol>
 <li>点击顶部菜单 <strong><code>文件(F) → 载入示例参数 → AC10000_星形套_参数</code></strong>，然后按 <strong><code>F5</code></strong> 计算。</li>
-<li>查看左侧 <strong><code>计算结果</code></strong> 面板第 一 分块与右侧 <strong><code>Tab 2：球道设计截面</code></strong>：<pre><code class="lang-text">■ 一、球道截面设计【理论值】
+<li>查看左侧 <strong><code>计算结果</code></strong> 面板第 一 分块与右侧 <strong><code>Tab 3：球道截面</code>（<code>Ctrl+3</code>）</strong>：<pre><code class="lang-text">■ 一、球道截面设计【理论值】
   截面：双圆弧（给定半径 R）
   工件类型：星形套（固定节）
   钢球中心轨迹半径 Rp：32.2174
@@ -732,7 +745,7 @@
 <hr></hr>
 <h2 id="三、痛点剖析：为什么双圆弧直接用单圆弧拟合精确廓形会严重超差？">三、痛点剖析：为什么双圆弧直接用“单圆弧拟合精确廓形”会严重超差？</h2>
 <p>在双圆弧（尖底）截面中，左右圆弧在球道底部交汇成尖点（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mn>1.36</mn><msup><mn>7</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_0 = 1.367^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.84444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">1.36</span><span class="mord"><span class="mord">7</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span>），导致精确成型刀的接触段廓形存在明显的<strong>“外凸转内凹”拐点</strong>（刀柄侧外凸切球道侧面，刀尖侧内凹切出尖底）。</p>
-<p>若将【高级参数 → 圆弧近似】的 <code>圆弧段数</code> 设为 <code>1</code>、<code>单圆弧求法</code> 设为默认的 <code>拟合精确廓形</code>，切换到 <strong><code>Tab 6：圆弧近似刀具</code></strong> 会看到如下红字超差报警：</p>
+<p>若将【高级参数 → 圆弧近似】的 <code>圆弧段数</code> 设为 <code>1</code>、<code>单圆弧求法</code> 设为默认的 <code>拟合精确廓形</code>，切换到 <strong><code>Tab 2：圆弧刀具</code>（<code>Ctrl+2</code>）</strong> 会看到如下红字超差报警：</p>
 <p><img src="resources/case3_gothic_arc_fail.png" alt="双圆弧截面直接用单圆弧拟合精确廓形超差图"></img></p>
 <ul>
 <li><strong>失败原因</strong>：一段单圆弧只能单向弯曲，强行拟合带凹凸拐点的接触段会得到半径高达 <code>R = 24.4190 mm</code> 的圆弧，切出球道最大偏差达 <strong><code>292.62 μm（超差!）</code></strong>，实际落座完全失真（<code>实际接触角 = 53.240°</code>、<code>实际跨距 = 15.8228</code>、<code>实际顶隙 = 0.3710</code>、<code>实际 PCD = 64.1528</code> 全红）。</li>
@@ -743,11 +756,11 @@
 <h3 id="方案-a：精确自由曲线成型刀（刀具-dxf--刀具点表-csv）">方案 A：精确自由曲线成型刀（<code>刀具 DXF</code> + <code>刀具点表 CSV</code>）</h3>
 <p>使用五轴数控工具磨床（支持样条线或密集点表插补磨削）时，可直接使用精确成型刀廓形：</p>
 <p><img src="resources/case3_gothic_tool.png" alt="AC10000 精确成型刀具廓形与反向仿真落座"></img></p>
-<p><img src="resources/case3_gothic_sim.png" alt="AC10000 精确刀具反向仿真与钢球实际落座检验"></img></p>
+<p><img src="resources/case3_gothic_sim.png" alt="AC10000 反向仿真与钢球实际落座检验"></img></p>
 <ul>
-<li>查看计算结果第 二、三 分块与上图 <strong><code>Tab 5：精确刀具反向仿真</code></strong>：<ul>
+<li>查看计算结果第 二、三 分块与上图 <strong><code>Tab 5：反向仿真</code></strong>：<ul>
 <li><strong>刀尖高度适度平切（避免过度尖锐崩刃）</strong>：双圆弧尖底接触段沿刀轴延伸至 <code>z = 16.3870 mm</code>，本例 <code>刀尖高度 = 9.875 mm</code> 适度截去尖端，球道底欠切仅 <strong><code>0.0046 mm</code>（<code>4.6 μm</code>）</strong>；</li>
-<li><strong>侧面零误差、落座指标全合格</strong>：钢球实际落座后的 <strong><code>实际顶隙 = 0.0862 mm OK</code></strong>、<strong><code>实际接触角 = 41.990° OK</code></strong>、<strong><code>实际接触角跨距 = 13.2127 mm OK</code></strong>、<strong><code>实际 PCD = 63.8200 mm OK（偏差 +0.0 μm）</code></strong>！</li>
+<li><strong>侧面零误差、落座指标全合格</strong>：钢球实际落座后的 <strong><code>实际顶隙 = 0.0862 mm OK</code></strong>、<strong><code>实际接触角 = 42.000° OK</code></strong>、<strong><code>实际接触角跨距 = 13.2153 mm OK</code></strong>、<strong><code>实际 PCD = 63.8200 mm OK（偏差 +0.0 μm）</code></strong>！</li>
 </ul>
 </li>
 <li><strong>导出文件</strong>：点击 <strong><code>刀具 DXF</code></strong>（提取 <code>PROFILE</code> 折线或开启 <code>PROFILE_SPLINE</code> 红色样条层）或 <strong><code>刀具点表 CSV</code></strong>。</li>
@@ -763,15 +776,17 @@
   第 3 段（内凹）R：23.3230   圆心 径向 +27.0480 / 轴向 -19.3510；z 6.291 ~ 9.873
   圆柱直径：Ø20.0000   刀尖直径：Ø11.4754   交界错位：1.03 μm
   ▸ 该刀具切出的球道【实际值·仿真】
-  与设计截面偏差：6.58 μm  合格（轮廓度 ±50）
+  与设计截面偏差：5.58 μm  合格（轮廓度 ±50）
+  近球面/工作面边缘区偏差：4.43 μm  合格（轮廓度 ±50）
+  三维过切校验 最小间隙：-5.56 μm  OK（允许 ≥ -50 μm）
   实际顶隙：0.0863  OK（图纸 0.02 ~ 0.1）
-  实际接触角：41.932°  OK（图纸 38.5 ~ 45.5）
-  实际接触角跨距：13.1978  OK（图纸 12.3 ~ 14）
+  实际接触角：41.941°  OK（图纸 38.5 ~ 45.5）
+  实际接触角跨距：13.2002  OK（图纸 12.3 ~ 14）
   实际 PCD：63.8200  OK（偏差 -0.0 μm；图纸 63.81 ~ 63.83）
 </code></pre>
 <ul>
 <li>用 <strong>2 段外凸圆弧（<code>R11.117</code>、<code>R18.477</code>）+ 1 段内凹圆弧（<code>R23.323</code>）</strong> 首尾相切衔接，精准还原“外凸转内凹”拐点；</li>
-<li>全截面最大法向偏差仅 <strong><code>6.58 μm</code></strong>（远小于 <code>±50 μm</code> 公差），钢球实际落座四项指标全部精准合格（<strong><code>OK</code></strong>）！</li>
+<li>全截面最大法向偏差仅 <strong><code>5.58 μm</code></strong>（边缘区 <code>4.43 μm</code>，三维过切 <code>-5.56 μm OK</code>，远小于 <code>±50 μm</code> 公差），钢球实际落座四项指标全部精准合格（<strong><code>OK</code></strong>）！</li>
 </ul>
 </li>
 <li><strong>导出文件</strong>：点击 <strong><code>圆弧刀具 DXF</code></strong>（包含 3 段严格 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mn>1</mn></msup></mrow><annotation encoding="application/x-tex">G^1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141079999999999em;vertical-align:0em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span> 相切的原生 <code>ARC</code> 圆弧实体及交界标注）与 <strong><code>基本轮廓（Table 2）</code></strong>。</li>
@@ -793,7 +808,7 @@
 <ul>
 <li><strong>优化结果与实际落座表现（<code>AC10000_星形套_参数</code> 默认 <code>贴合设计截面</code>）</strong>：<ul>
 <li>磨刀尺寸：<strong><code>R = 11.3640 mm</code>、<code>圆心 径向 -1.3520 / 轴向 +0.6180</code>、<code>圆柱 Ø20.0240 mm</code>、<code>刀尖 Ø15.7827 mm</code>（端面 <code>z = 5.9927 mm</code>）</strong>；</li>
-<li>截面与落座审核：<strong><code>侧面偏差（|y| ≥ 3.30）= 6.15 μm  合格</code></strong>、<strong><code>实际顶隙 = 0.0272 OK</code></strong>、<strong><code>实际接触角 = 44.479° OK</code></strong>、<strong><code>实际接触角跨距 = 13.8378 OK</code></strong>、<strong><code>实际 PCD = 63.8130 OK（偏差 -7.0 μm）</code></strong>，全项一次性通过！</li>
+<li>截面与落座审核：<strong><code>侧面偏差（|y| ≥ 3.30）= 6.25 μm  合格</code></strong>、<strong><code>实际顶隙 = 0.0272 OK</code></strong>、<strong><code>实际接触角 = 44.479° OK</code></strong>、<strong><code>实际接触角跨距 = 13.8379 OK</code></strong>、<strong><code>实际 PCD = 63.8130 OK（偏差 -7.0 μm）</code></strong>，全项一次性通过！</li>
 <li>同时完整输出 <strong>Table 1 常数 (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>∼</mo><msub><mi>C</mi><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">C_1 \sim C_{10}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.07153em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.07153em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>)</strong>，<code>常数自检 = 0.08 μm OK</code>！</li>
 </ul>
 </li>
@@ -820,8 +835,8 @@
 <tr>
 <td style="text-align:left"><strong>与双圆弧设计截面偏差</strong></td>
 <td style="text-align:left"><strong>零误差</strong>（侧面 <code>&lt; 0.1 μm</code>，底部留料 <code>4.6 μm</code>）</td>
-<td style="text-align:left">全截面 <strong><code>6.58 μm</code></strong>（连尖底一并还原）</td>
-<td style="text-align:left">侧面工作区 <strong><code>6.15 μm</code></strong>（球道底适应为圆底）</td>
+<td style="text-align:left">全截面 <strong><code>5.58 μm</code></strong>（连尖底一并还原）</td>
+<td style="text-align:left">侧面工作区 <strong><code>6.25 μm</code></strong>（球道底适应为圆底）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>四项落座审核（顶隙/接触角/跨距/PCD）</strong></td>
@@ -886,7 +901,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"案例三：双圆弧球道(给定半径 R)与三种刀具方案","level":"1.9.3","depth":2,"next":{"title":"案例四：预留加工余量与刀柄防干涉调优","level":"1.9.4","depth":2,"path":"8_workflows_cases/case4_allowance_pose.md","ref":"8_workflows_cases/case4_allowance_pose.md","articles":[]},"previous":{"title":"案例二：导入截面点表(CSV)与图纸 Table 1/2 对照","level":"1.9.2","depth":2,"path":"8_workflows_cases/case2_points.md","ref":"8_workflows_cases/case2_points.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"8_workflows_cases/case3_gothic.md","mtime":"2026-12-16T03:37:11.346Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-16T03:37:23.403Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"案例三：双圆弧球道(给定半径 R)与三种刀具方案","level":"1.9.3","depth":2,"next":{"title":"案例四：预留加工余量与刀柄防干涉调优","level":"1.9.4","depth":2,"path":"8_workflows_cases/case4_allowance_pose.md","ref":"8_workflows_cases/case4_allowance_pose.md","articles":[]},"previous":{"title":"案例二：导入截面点表(CSV)与图纸 Table 1/2 对照","level":"1.9.2","depth":2,"path":"8_workflows_cases/case2_points.md","ref":"8_workflows_cases/case2_points.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"8_workflows_cases/case3_gothic.md","mtime":"2026-12-21T06:20:20.623Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-21T06:20:34.306Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

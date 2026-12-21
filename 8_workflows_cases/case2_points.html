@@ -337,7 +337,7 @@
                 <a href="../5_tabs_charts/tab1_tool.html">
             
                     
-                    精确刀具廓形
+                    精确刀具
             
                 </a>
             
@@ -345,12 +345,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab2_section.html">
+        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab6_arc.html">
+            
+                <a href="../5_tabs_charts/tab6_arc.html">
+            
+                    
+                    圆弧刀具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab2_section.html">
             
                 <a href="../5_tabs_charts/tab2_section.html">
             
                     
-                    球道设计截面
+                    球道截面
             
                 </a>
             
@@ -358,25 +371,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab3_part.html">
+        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab3_part.html">
             
                 <a href="../5_tabs_charts/tab3_part.html">
             
                     
-                    工件轴向剖面
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab4_pose.html">
-            
-                <a href="../5_tabs_charts/tab4_pose.html">
-            
-                    
-                    加工姿态
+                    工件剖面
             
                 </a>
             
@@ -389,7 +389,7 @@
                 <a href="../5_tabs_charts/tab5_sim.html">
             
                     
-                    精确刀具反向仿真
+                    反向仿真
             
                 </a>
             
@@ -397,12 +397,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab6_arc.html">
+        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab4_pose.html">
             
-                <a href="../5_tabs_charts/tab6_arc.html">
+                <a href="../5_tabs_charts/tab4_pose.html">
             
                     
-                    圆弧近似刀具
+                    加工姿态
             
                 </a>
             
@@ -584,6 +584,19 @@
             
         </li>
     
+        <li class="chapter " data-level="1.9.5" data-path="case5_outer_and_vl.html">
+            
+                <a href="case5_outer_and_vl.html">
+            
+                    
+                    案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -705,12 +718,12 @@ No,Z(±),Y
 </ol>
 <hr></hr>
 <h2 id="三、第二步：检验点表自动拟合与接触角反推结果">三、第二步：检验点表自动拟合与接触角反推结果</h2>
-<p>切换到 <strong><code>Tab 2：球道设计截面</code></strong> 并观察左侧 <strong><code>计算结果</code></strong> 面板：</p>
+<p>切换到 <strong><code>Tab 3：球道截面</code>（<code>Ctrl+3</code>）</strong> 并观察左侧 <strong><code>计算结果</code></strong> 面板：</p>
 <p><img src="resources/case2_nexteer_section.png" alt="案例二 Nexteer 点表截面图"></img></p>
 <ol>
 <li><strong>自动反推出接触角与相似度</strong>：<ul>
 <li>在 <code>点表(CSV)</code> 模式下，无需人工输入接触角，软件自动分析点表与 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∅</mi><mn>17.4625</mn><mtext>&nbsp;mm</mtext></mrow><annotation encoding="application/x-tex">\varnothing 17.4625\text{ mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72611em;vertical-align:-0.08167em;"></span><span class="mord amsrm">∅</span><span class="mord">17.4625</span><span class="mord text"><span class="mord">&nbsp;mm</span></span></span></span></span> 钢球的相切几何关系，精确反推出：<ul>
-<li><strong><code>接触角 33.001°</code></strong>（即名义接触角 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>33.0</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\alpha = 33.00^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">33.0</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span>）</li>
+<li><strong><code>接触角 33.001°</code></strong>（精确刀落座 <code>33.006°</code>）</li>
 <li><strong><code>相似度 = 1.0250</code></strong></li>
 <li><strong><code>钢球最小间隙 +0.0000</code></strong>（钢球与点表槽壁完美相切，无干涉）</li>
 </ul>
@@ -725,8 +738,8 @@ No,Z(±),Y
 </li>
 </ol>
 <hr></hr>
-<h2 id="四、第三步：查看-tab-6-圆弧近似刀具并与客户原图纸-table-1-对标">四、第三步：查看 Tab 6 圆弧近似刀具并与客户原图纸 Table 1 对标</h2>
-<p>切换到 <strong><code>Tab 6：圆弧近似刀具</code></strong>（如下图）并查看计算结果面板底部的 <code>■ 四、圆弧近似刀具</code> 与 <code>■ 五、轮廓方程常数 Table 1</code>：</p>
+<h2 id="四、第三步：查看-tab-2-圆弧刀具并与客户原图纸-table-1-对标">四、第三步：查看 Tab 2 圆弧刀具并与客户原图纸 Table 1 对标</h2>
+<p>切换到 <strong><code>Tab 2：圆弧刀具</code>（<code>Ctrl+2</code>）</strong>（如下图）并查看计算结果面板底部的 <code>■ 四、圆弧近似刀具</code> 与 <code>■ 五、轮廓方程常数 Table 1</code>：</p>
 <p><img src="resources/case2_nexteer_arc.png" alt="案例二 Nexteer 单圆弧近似图"></img></p>
 <p>将 TrackForm 逆向求解出的数值与客户原图纸 Table 1 印刷值进行逐项对比：</p>
 <table>
@@ -778,7 +791,7 @@ No,Z(±),Y
 <tr>
 <td style="text-align:left"><strong>切出球道偏差与实际落座</strong></td>
 <td style="text-align:center">—</td>
-<td style="text-align:center"><strong>最大偏差 <code>0.05 μm</code>（合格）</strong>；<code>实际顶隙 0.0101</code>、<code>实际接触角 33.001°</code>、<code>实际 PCD 55.9415 OK</code></td>
+<td style="text-align:center"><strong>最大偏差 <code>0.05 μm</code>（边缘区 <code>0.05 μm</code>，三维过切 <code>+0.03 μm</code> 合格）</strong>；<code>实际顶隙 0.0101</code>、<code>实际接触角 33.010°</code>、<code>实际 PCD 55.9415 OK</code></td>
 <td style="text-align:left"><strong>亚微米级完美重合！</strong></td>
 </tr>
 </tbody>
@@ -829,7 +842,7 @@ No,Z(±),Y
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"案例二：导入截面点表(CSV)与图纸 Table 1/2 对照","level":"1.9.2","depth":2,"next":{"title":"案例三：双圆弧球道(给定半径 R)与三种刀具方案","level":"1.9.3","depth":2,"path":"8_workflows_cases/case3_gothic.md","ref":"8_workflows_cases/case3_gothic.md","articles":[]},"previous":{"title":"案例一：椭圆截面成型刀与单圆弧设计","level":"1.9.1","depth":2,"path":"8_workflows_cases/case1_ellipse.md","ref":"8_workflows_cases/case1_ellipse.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"8_workflows_cases/case2_points.md","mtime":"2026-12-16T03:37:11.346Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-16T03:37:23.403Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"案例二：导入截面点表(CSV)与图纸 Table 1/2 对照","level":"1.9.2","depth":2,"next":{"title":"案例三：双圆弧球道(给定半径 R)与三种刀具方案","level":"1.9.3","depth":2,"path":"8_workflows_cases/case3_gothic.md","ref":"8_workflows_cases/case3_gothic.md","articles":[]},"previous":{"title":"案例一：椭圆截面成型刀与单圆弧设计","level":"1.9.1","depth":2,"path":"8_workflows_cases/case1_ellipse.md","ref":"8_workflows_cases/case1_ellipse.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"8_workflows_cases/case2_points.md","mtime":"2026-12-21T06:20:20.623Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-21T06:20:34.306Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

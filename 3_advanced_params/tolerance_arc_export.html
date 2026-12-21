@@ -337,7 +337,7 @@
                 <a href="../5_tabs_charts/tab1_tool.html">
             
                     
-                    精确刀具廓形
+                    精确刀具
             
                 </a>
             
@@ -345,12 +345,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab2_section.html">
+        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab6_arc.html">
+            
+                <a href="../5_tabs_charts/tab6_arc.html">
+            
+                    
+                    圆弧刀具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab2_section.html">
             
                 <a href="../5_tabs_charts/tab2_section.html">
             
                     
-                    球道设计截面
+                    球道截面
             
                 </a>
             
@@ -358,25 +371,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab3_part.html">
+        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab3_part.html">
             
                 <a href="../5_tabs_charts/tab3_part.html">
             
                     
-                    工件轴向剖面
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab4_pose.html">
-            
-                <a href="../5_tabs_charts/tab4_pose.html">
-            
-                    
-                    加工姿态
+                    工件剖面
             
                 </a>
             
@@ -389,7 +389,7 @@
                 <a href="../5_tabs_charts/tab5_sim.html">
             
                     
-                    精确刀具反向仿真
+                    反向仿真
             
                 </a>
             
@@ -397,12 +397,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab6_arc.html">
+        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab4_pose.html">
             
-                <a href="../5_tabs_charts/tab6_arc.html">
+                <a href="../5_tabs_charts/tab4_pose.html">
             
                     
-                    圆弧近似刀具
+                    加工姿态
             
                 </a>
             
@@ -584,6 +584,19 @@
             
         </li>
     
+        <li class="chapter " data-level="1.9.5" data-path="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                <a href="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                    
+                    案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -663,7 +676,7 @@
 <li><strong>界面名称</strong>：<code>顶隙下限</code> / <code>顶隙上限</code>（单位：<code>mm</code>，默认值：<code>0.019</code> / <code>0.040</code>）</li>
 <li><strong>设置方法</strong>：按零件图规定的球道底顶隙允许范围填写（如 <code>AC3300-G</code> 为 <code>0.019 ~ 0.040 mm</code>，<code>AC10000</code> 为 <code>0.02 ~ 0.10 mm</code>）。</li>
 <li><strong>图表与结果联动</strong>：<ul>
-<li><strong><a href="../5_tabs_charts/tab2_section.html">Tab 2：球道设计截面</a></strong> 与 <strong><a href="../5_tabs_charts/tab5_sim.html">Tab 5</a> / <a href="../5_tabs_charts/tab6_arc.html">Tab 6</a></strong> 的球道底放大图中，会用两条灰色水平点线标出 <code>顶隙下限</code> 和 <code>顶隙上限</code>；</li>
+<li><strong><a href="../5_tabs_charts/tab2_section.html">Tab 3：球道截面</a></strong> 与 <strong><a href="../5_tabs_charts/tab5_sim.html">Tab 5：反向仿真</a> / <a href="../5_tabs_charts/tab6_arc.html">Tab 2：圆弧刀具</a></strong> 的球道底放大图中，会用两条灰色水平点线标出 <code>顶隙下限</code> 和 <code>顶隙上限</code>；</li>
 <li>理论顶隙及仿真钢球落座后的 <code>实际顶隙</code> 在区间内时显示绿色 <strong><code>OK</code></strong>，否则标红显示 <strong><code>超出范围!</code></strong>。</li>
 </ul>
 </li>
@@ -675,7 +688,7 @@
 <li><strong>界面名称</strong>：<code>接触角跨距下限</code> / <code>接触角跨距上限</code>（单位：<code>mm</code>，默认值：<code>0.0</code> / <code>0.0</code>）</li>
 <li><strong>什么是接触角跨距</strong>：在球道法向截面内，钢球与左右两侧球道壁接触点之间的水平距离（理论值为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>w</mi></msub><mi>sin</mi><mo>⁡</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">D_w \sin\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>）。</li>
 <li><strong>设置方法</strong>：<ul>
-<li>若产品图直接标注了跨距范围（如 <code>AC10000</code> 标注 <code>12.3 ~ 14.0 mm</code>），按图纸填入下限和上限；</li>
+<li>若产品图直接标注了跨距范围（如 <code>AC10000</code> 标注 <code>12.3 ~ 14.0 mm</code>；部分图纸称之为 <strong><code>截形宽度</code></strong>，如 <code>VL10000A</code> 标注 <code>12.05 ~ 14.85 mm</code>），按图纸填入下限和上限；</li>
 <li>若图纸未标此项，保持两项都填 <strong><code>0</code></strong>（代表不校验，仅作为参考数值输出）。</li>
 </ul>
 </li>
@@ -703,7 +716,8 @@
 <li><strong>为什么切出的球道会改变“实际 PCD”？</strong><ul>
 <li>图纸上的 <strong>PCD（节圆直径）</strong> 是把量棒/钢球放进加工好的球道后，钢球中心所在分布圆的直径；</li>
 <li>当刀具切出的球道比理论截面略深或略浅 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span></span></span></span> 时，钢球实际落座后的中心会沿截面对称轴移动 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span></span></span></span>（<strong>朝球道开口方向为正</strong>），使分布圆直径随之改变：<ul>
-<li><strong>圆弧球道（固定节）</strong>：<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>实际&nbsp;PCD</mtext><mo>=</mo><mn>2</mn><msqrt><mrow><mo stretchy="false">(</mo><msub><mi>R</mi><mi>p</mi></msub><mo>±</mo><mi mathvariant="normal">Δ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup></mrow></msqrt><mo>≈</mo><mtext>PCD</mtext><mo>±</mo><mn>2</mn><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\text{实际 PCD} = 2\sqrt{(R_p \pm \Delta)^2 - e^2} \approx \text{PCD} \pm 2\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord text"><span class="mord cjk_fallback">实际</span><span class="mord">&nbsp;PCD</span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1.84em;vertical-align:-0.574179em;"></span><span class="mord">2</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.265821em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.15139200000000003em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord">Δ</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.740108em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.740108em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.225821em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.8800000000000001em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.8800000000000001em" viewbox="0 0 400000 1944" preserveaspectratio="xMinYMin slice"><path d="M983 90
+<li><strong>圆弧球道（固定节）</strong>：<ul>
+<li>选 <code>球面中心 O</code> 时：<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>实际&nbsp;PCD</mtext><mo>=</mo><mn>2</mn><msqrt><mrow><mo stretchy="false">(</mo><msub><mi>R</mi><mi>p</mi></msub><mo>±</mo><mi mathvariant="normal">Δ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup></mrow></msqrt><mo>≈</mo><mtext>PCD</mtext><mo>±</mo><mn>2</mn><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\text{实际 PCD} = 2\sqrt{(R_p \pm \Delta)^2 - e^2} \approx \text{PCD} \pm 2\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord text"><span class="mord cjk_fallback">实际</span><span class="mord">&nbsp;PCD</span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1.84em;vertical-align:-0.574179em;"></span><span class="mord">2</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.265821em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.15139200000000003em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord">Δ</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.740108em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.740108em;"><span style="top:-2.9890000000000003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.225821em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.8800000000000001em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.8800000000000001em" viewbox="0 0 400000 1944" preserveaspectratio="xMinYMin slice"><path d="M983 90
 l0 -0
 c4,-6.7,10,-10,18,-10 H400000v40
 H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
@@ -712,7 +726,10 @@ c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
 c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
 c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
 c53.7,-170.3,84.5,-266.8,92.5,-289.5z
-M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.574179em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord text"><span class="mord">PCD</span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">2Δ</span></span></span></span></span>（星形套内圈取 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo></mrow><annotation encoding="application/x-tex">+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.66666em;vertical-align:-0.08333em;"></span><span class="mord">+</span></span></span></span>、外球壳取 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo></mrow><annotation encoding="application/x-tex">-</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.66666em;vertical-align:-0.08333em;"></span><span class="mord">−</span></span></span></span>）；</li>
+M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.574179em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord text"><span class="mord">PCD</span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">2Δ</span></span></span></span></span>（星形套内圈取 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo></mrow><annotation encoding="application/x-tex">+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.66666em;vertical-align:-0.08333em;"></span><span class="mord">+</span></span></span></span>、钟形壳外圈取 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo></mrow><annotation encoding="application/x-tex">-</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.66666em;vertical-align:-0.08333em;"></span><span class="mord">−</span></span></span></span>）；</li>
+<li>选 <code>球道中心 O'</code> 时：<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>实际&nbsp;PCD</mtext><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><msub><mi>R</mi><mi>p</mi></msub><mo>±</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{实际 PCD} = 2(R_p \pm \Delta)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord text"><span class="mord cjk_fallback">实际</span><span class="mord">&nbsp;PCD</span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1.036108em;vertical-align:-0.286108em;"></span><span class="mord">2</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.15139200000000003em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Δ</span><span class="mclose">)</span></span></span></span></span>（如 <code>AC2600i</code> 直接对应 B-B 截面 <code>Ø57.557±0.027</code>）；</li>
+</ul>
+</li>
 <li><strong>直线 / 斜球道（DO / VL 伸缩节）</strong>：<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>实际&nbsp;PCD</mtext><mo>=</mo><mtext>PCD</mtext><mo>±</mo><mn>2</mn><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\text{实际 PCD} = \text{PCD} \pm 2\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord text"><span class="mord cjk_fallback">实际</span><span class="mord">&nbsp;PCD</span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord text"><span class="mord">PCD</span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">2Δ</span></span></span></span></span>（内圈朝开口移 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta&gt;0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72243em;vertical-align:-0.0391em;"></span><span class="mord">Δ</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0</span></span></span></span> 时 PCD 变大，外圈朝开口移时 PCD 变小）。</li>
 </ul>
 </li>
@@ -745,7 +762,7 @@ M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlis
 <li><strong>界面名称</strong>：<code>圆弧段数</code>（可选项：<code>1</code> / <code>2</code> / <code>3</code> / <code>4</code> / <code>5</code> 段，默认值：<code>1</code>）</li>
 <li><strong>选型指南</strong>：<ul>
 <li><strong><code>1</code> 段（单圆弧 + 圆柱，默认）</strong>：适用于<strong>椭圆截面</strong>和常规<strong>点表截面</strong>（精度可达 <code>2 ~ 5 μm</code>），或配合下方 <code>按审核优化</code> 用于双圆弧截面；可生成客户图纸 <strong>Table 1（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>∼</mo><msub><mi>C</mi><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">C_1 \sim C_{10}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.07153em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.07153em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 常数表）</strong>。</li>
-<li><strong><code>2 ~ 5</code> 段（多段首尾相切圆弧 + 圆柱）</strong>：适用于<strong>双圆弧（尖底）截面</strong>或曲率变化剧烈的截面。用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">n</span></span></span></span> 段首尾相切（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mn>1</mn></msup></mrow><annotation encoding="application/x-tex">G^1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141079999999999em;vertical-align:0em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span> 连续）的外凸+内凹圆弧贴合“凸转凹”拐点（如 <code>AC10000</code> 选 <code>3</code> 段时截面偏差仅 <code>6.58 μm</code>）。</li>
+<li><strong><code>2 ~ 5</code> 段（多段首尾相切圆弧 + 圆柱）</strong>：适用于<strong>双圆弧（尖底）截面</strong>或曲率变化剧烈/包角较深的截面。用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">n</span></span></span></span> 段首尾相切（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>G</mi><mn>1</mn></msup></mrow><annotation encoding="application/x-tex">G^1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141079999999999em;vertical-align:0em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141079999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span> 连续）的外凸+内凹圆弧贴合拐点（如 <code>AC10000</code> 选 <code>3</code> 段偏差仅 <code>5.58 μm</code>，<code>VL10000A</code> 选 <code>3</code> 段 <code>7.08 μm</code>，钟形壳 <code>AC2600i</code> 选 <code>3</code> 段低至 <strong><code>0.82 μm</code></strong>）。</li>
 </ul>
 </li>
 </ul>
@@ -818,7 +835,7 @@ M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlis
 </ul>
 </li>
 <li><strong>最大可延伸范围自动计算</strong>：<ul>
-<li>软件会自动计算并显示该圆弧在不切深球道底、不过刀轴中心（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r \ge 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719400000000001em;vertical-align:-0.13597em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0</span></span></span></span>）、不过圆弧最高点的前提下<strong>最多可延伸到的位置 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">z_{\max}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.04398em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></strong>（显示在结果栏第 四 分块、Tab 6 左上角紫色点线及 <code>arc_tool.dxf</code> 视图 ② 中）；</li>
+<li>软件会自动计算并显示该圆弧在不切深球道底、不过刀轴中心（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r \ge 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719400000000001em;vertical-align:-0.13597em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0</span></span></span></span>）、不过圆弧最高点的前提下<strong>最多可延伸到的位置 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">z_{\max}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.58056em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.04398em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></strong>（显示在结果栏第 四 分块、Tab 2 <code>圆弧刀具</code> 左上角紫色点线及 <code>arc_tool.dxf</code> 视图 ② 中）；</li>
 <li><em>注意：若设定的延伸终点超过了【刀尖与廓形】中的 <code>刀尖高度</code>，延伸会被 <code>刀尖高度</code> 截断并在结果栏提示 <code>未全部做到</code>，此时只需将 <code>刀尖高度</code> 一并调大即可。</em></li>
 </ul>
 </li>
@@ -832,7 +849,7 @@ M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlis
 <li><strong>界面名称</strong>：<code>基本轮廓点数</code>（单位：<code>点</code>，默认值：<code>117</code>）</li>
 <li><strong>工程含义</strong>：控制导出 <strong><code>基本轮廓（Table 2）</code></strong>（<code>table2_basic_profile.csv</code>）时，在半边球道截面上等弧长取点的总数量。</li>
 </ul>
-<h3 id="2-基本轮廓终点-basicend">2. 基本轮廓终点 (<code>basic_end</code>)</h3>
+<h3 id="2-基本轮廓终点-basicend，仅星形套（固定节）且圆弧段数--1时显示">2. 基本轮廓终点 (<code>basic_end</code>，仅<code>星形套（固定节）</code>且<code>圆弧段数 = 1</code>时显示)</h3>
 <p><img src="resources/tip_basic_end.png" alt="基本轮廓终点示意图"></img></p>
 <ul>
 <li><strong>界面名称</strong>：<code>基本轮廓终点</code>（可选项：<code>球道边缘</code> / <code>圆弧终点</code>，默认值：<code>球道边缘</code>）</li>
@@ -895,7 +912,7 @@ M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlis
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"校验范围、圆弧近似与导出设置","level":"1.4.3","depth":2,"next":{"title":"计算结果面板解读","level":"1.5","depth":1,"path":"4_result_panel/README.md","ref":"4_result_panel/README.md","articles":[{"title":"截面设计、精确廓形与仿真落座","level":"1.5.1","depth":2,"path":"4_result_panel/exact_and_check.md","ref":"4_result_panel/exact_and_check.md","articles":[]},{"title":"圆弧近似刀具与轮廓方程常数(Table 1)","level":"1.5.2","depth":2,"path":"4_result_panel/arc_and_table1.md","ref":"4_result_panel/arc_and_table1.md","articles":[]}]},"previous":{"title":"刀柄与姿态、工件细节","level":"1.4.2","depth":2,"path":"3_advanced_params/shank_and_part.md","ref":"3_advanced_params/shank_and_part.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"3_advanced_params/tolerance_arc_export.md","mtime":"2026-12-16T03:37:11.335Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-16T03:37:23.403Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"校验范围、圆弧近似与导出设置","level":"1.4.3","depth":2,"next":{"title":"计算结果面板解读","level":"1.5","depth":1,"path":"4_result_panel/README.md","ref":"4_result_panel/README.md","articles":[{"title":"截面设计、精确廓形与仿真落座","level":"1.5.1","depth":2,"path":"4_result_panel/exact_and_check.md","ref":"4_result_panel/exact_and_check.md","articles":[]},{"title":"圆弧近似刀具与轮廓方程常数(Table 1)","level":"1.5.2","depth":2,"path":"4_result_panel/arc_and_table1.md","ref":"4_result_panel/arc_and_table1.md","articles":[]}]},"previous":{"title":"刀柄与姿态、工件细节","level":"1.4.2","depth":2,"path":"3_advanced_params/shank_and_part.md","ref":"3_advanced_params/shank_and_part.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"3_advanced_params/tolerance_arc_export.md","mtime":"2026-12-21T06:20:20.612Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-21T06:20:34.306Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

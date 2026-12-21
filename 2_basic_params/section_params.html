@@ -337,7 +337,7 @@
                 <a href="../5_tabs_charts/tab1_tool.html">
             
                     
-                    精确刀具廓形
+                    精确刀具
             
                 </a>
             
@@ -345,12 +345,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab2_section.html">
+        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab6_arc.html">
+            
+                <a href="../5_tabs_charts/tab6_arc.html">
+            
+                    
+                    圆弧刀具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab2_section.html">
             
                 <a href="../5_tabs_charts/tab2_section.html">
             
                     
-                    球道设计截面
+                    球道截面
             
                 </a>
             
@@ -358,25 +371,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab3_part.html">
+        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab3_part.html">
             
                 <a href="../5_tabs_charts/tab3_part.html">
             
                     
-                    工件轴向剖面
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab4_pose.html">
-            
-                <a href="../5_tabs_charts/tab4_pose.html">
-            
-                    
-                    加工姿态
+                    工件剖面
             
                 </a>
             
@@ -389,7 +389,7 @@
                 <a href="../5_tabs_charts/tab5_sim.html">
             
                     
-                    精确刀具反向仿真
+                    反向仿真
             
                 </a>
             
@@ -397,12 +397,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab6_arc.html">
+        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab4_pose.html">
             
-                <a href="../5_tabs_charts/tab6_arc.html">
+                <a href="../5_tabs_charts/tab4_pose.html">
             
                     
-                    圆弧近似刀具
+                    加工姿态
             
                 </a>
             
@@ -577,6 +577,19 @@
             
                     
                     案例四：预留加工余量与刀柄防干涉调优
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.5" data-path="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                <a href="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                    
+                    案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战
             
                 </a>
             
@@ -768,7 +781,7 @@
 <p><img src="resources/tip_gothic_r.png" alt="双圆弧半径 R 示意图"></img></p>
 <ul>
 <li><strong>设置方法与几何特征</strong>：<ul>
-<li>直接按双圆弧零件图纸标注的圆弧半径填写（必须大于钢球半径 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>w</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">D_w / 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/2</span></span></span></span>，常见约为钢球半径的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.02</mn><mo>∼</mo><mn>1.08</mn></mrow><annotation encoding="application/x-tex">1.02 \sim 1.08</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1.02</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1.08</span></span></span></span> 倍；例如 <code>AC10000</code> 钢球直径 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19.75</mn><mtext>&nbsp;mm</mtext></mrow><annotation encoding="application/x-tex">19.75\text{ mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">19.75</span><span class="mord text"><span class="mord">&nbsp;mm</span></span></span></span></span>、半径 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.875</mn><mtext>&nbsp;mm</mtext></mrow><annotation encoding="application/x-tex">9.875\text{ mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">9.875</span><span class="mord text"><span class="mord">&nbsp;mm</span></span></span></span></span>，圆弧半径填 <code>10.24</code>）。</li>
+<li>直接按双圆弧零件图纸标注的圆弧半径填写（必须大于钢球半径 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>w</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">D_w / 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/2</span></span></span></span>，常见约为钢球半径的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.02</mn><mo>∼</mo><mn>1.08</mn></mrow><annotation encoding="application/x-tex">1.02 \sim 1.08</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1.02</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1.08</span></span></span></span> 倍；例如 <code>AC10000</code> 钢球直径 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19.75</mn><mtext>&nbsp;mm</mtext></mrow><annotation encoding="application/x-tex">19.75\text{ mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">19.75</span><span class="mord text"><span class="mord">&nbsp;mm</span></span></span></span></span> 填 <code>10.24</code>，<code>VL10000A</code> 钢球直径 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21</mn><mtext>&nbsp;mm</mtext></mrow><annotation encoding="application/x-tex">21\text{ mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">21</span><span class="mord text"><span class="mord">&nbsp;mm</span></span></span></span></span>、图纸标 <code>R10.87±0.2</code> 填 <code>10.87</code>）。</li>
 <li>填入后，软件会自动让左右两段半径为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span> 的圆弧在给定 <code>接触角 α</code> 处与钢球精确相切，两侧圆心交叉到对称轴另一侧，并在计算结果栏自动输出对应的 <strong><code>相似度</code></strong>（即 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>÷</mo><mo stretchy="false">(</mo><msub><mi>D</mi><mi>w</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R \div (D_w/2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">÷</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/2</span><span class="mclose">)</span></span></span></span>）和球道尖底处的 <strong><code>顶隙</code></strong>。</li>
 </ul>
 </li>
@@ -917,7 +930,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"② 球道法向截面","level":"1.3.2","depth":2,"next":{"title":"③ 刀具安装与 ④ 工件外形","level":"1.3.3","depth":2,"path":"2_basic_params/tool_and_part_params.md","ref":"2_basic_params/tool_and_part_params.md","articles":[]},"previous":{"title":"① 钢球与球道轨迹","level":"1.3.1","depth":2,"path":"2_basic_params/track_params.md","ref":"2_basic_params/track_params.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"2_basic_params/section_params.md","mtime":"2026-12-16T03:37:11.331Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-16T03:37:23.403Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"② 球道法向截面","level":"1.3.2","depth":2,"next":{"title":"③ 刀具安装与 ④ 工件外形","level":"1.3.3","depth":2,"path":"2_basic_params/tool_and_part_params.md","ref":"2_basic_params/tool_and_part_params.md","articles":[]},"previous":{"title":"① 钢球与球道轨迹","level":"1.3.1","depth":2,"path":"2_basic_params/track_params.md","ref":"2_basic_params/track_params.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"2_basic_params/section_params.md","mtime":"2026-12-21T06:20:20.608Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-21T06:20:34.306Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

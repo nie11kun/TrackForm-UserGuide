@@ -1,0 +1,898 @@
+
+<!DOCTYPE HTML>
+<html lang="zh-hans" >
+    <head>
+        <meta charset="UTF-8">
+        <title>案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战 · TrackForm User Guide</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="HonKit 6.2.6">
+        <meta name="author" content="Nie Kun">
+        
+        
+    
+    <link rel="stylesheet" href="../gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="../gitbook/honkit-plugin-katex/katex.min.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-highlight/website.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+        <link rel="stylesheet" href="../styles/website.css">
+        
+    
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="../gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="../9_troubleshooting/" />
+    
+    
+    <link rel="prev" href="case4_allowance_pose.html" />
+    
+
+    </head>
+    <body>
+        
+<div class="book honkit-cloak">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="输入并搜索" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="../">
+            
+                <a href="../">
+            
+                    
+                    介绍
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="../1_getting_started/">
+            
+                <a href="../1_getting_started/">
+            
+                    
+                    快速开始
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.2.1" data-path="../1_getting_started/installation.html">
+            
+                <a href="../1_getting_started/installation.html">
+            
+                    
+                    软件安装与启动
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.2" data-path="../1_getting_started/ui_overview.html">
+            
+                <a href="../1_getting_started/ui_overview.html">
+            
+                    
+                    界面布局与基本操作
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.3" data-path="../1_getting_started/quickstart.html">
+            
+                <a href="../1_getting_started/quickstart.html">
+            
+                    
+                    三分钟快速上手
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="../2_basic_params/">
+            
+                <a href="../2_basic_params/">
+            
+                    
+                    基本参数设置
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.3.1" data-path="../2_basic_params/track_params.html">
+            
+                <a href="../2_basic_params/track_params.html">
+            
+                    
+                    ① 钢球与球道轨迹
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.2" data-path="../2_basic_params/section_params.html">
+            
+                <a href="../2_basic_params/section_params.html">
+            
+                    
+                    ② 球道法向截面
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.3" data-path="../2_basic_params/tool_and_part_params.html">
+            
+                <a href="../2_basic_params/tool_and_part_params.html">
+            
+                    
+                    ③ 刀具安装与 ④ 工件外形
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4" data-path="../3_advanced_params/">
+            
+                <a href="../3_advanced_params/">
+            
+                    
+                    高级参数设置
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.4.1" data-path="../3_advanced_params/tip_and_profile.html">
+            
+                <a href="../3_advanced_params/tip_and_profile.html">
+            
+                    
+                    刀尖与廓形
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4.2" data-path="../3_advanced_params/shank_and_part.html">
+            
+                <a href="../3_advanced_params/shank_and_part.html">
+            
+                    
+                    刀柄与姿态、工件细节
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4.3" data-path="../3_advanced_params/tolerance_arc_export.html">
+            
+                <a href="../3_advanced_params/tolerance_arc_export.html">
+            
+                    
+                    校验范围、圆弧近似与导出设置
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="../4_result_panel/">
+            
+                <a href="../4_result_panel/">
+            
+                    
+                    计算结果面板解读
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.5.1" data-path="../4_result_panel/exact_and_check.html">
+            
+                <a href="../4_result_panel/exact_and_check.html">
+            
+                    
+                    截面设计、精确廓形与仿真落座
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5.2" data-path="../4_result_panel/arc_and_table1.html">
+            
+                <a href="../4_result_panel/arc_and_table1.html">
+            
+                    
+                    圆弧近似刀具与轮廓方程常数(Table 1)
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="../5_tabs_charts/">
+            
+                <a href="../5_tabs_charts/">
+            
+                    
+                    图形页签（Tab 图表）详解
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.6.1" data-path="../5_tabs_charts/tab1_tool.html">
+            
+                <a href="../5_tabs_charts/tab1_tool.html">
+            
+                    
+                    精确刀具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab6_arc.html">
+            
+                <a href="../5_tabs_charts/tab6_arc.html">
+            
+                    
+                    圆弧刀具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab2_section.html">
+            
+                <a href="../5_tabs_charts/tab2_section.html">
+            
+                    
+                    球道截面
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab3_part.html">
+            
+                <a href="../5_tabs_charts/tab3_part.html">
+            
+                    
+                    工件剖面
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.5" data-path="../5_tabs_charts/tab5_sim.html">
+            
+                <a href="../5_tabs_charts/tab5_sim.html">
+            
+                    
+                    反向仿真
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab4_pose.html">
+            
+                <a href="../5_tabs_charts/tab4_pose.html">
+            
+                    
+                    加工姿态
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.7" data-path="../5_tabs_charts/tab7_scene3d.html">
+            
+                <a href="../5_tabs_charts/tab7_scene3d.html">
+            
+                    
+                    三维演示
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7" data-path="../6_exports_data/">
+            
+                <a href="../6_exports_data/">
+            
+                    
+                    导出文件与工程应用
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.7.1" data-path="../6_exports_data/dxf_files.html">
+            
+                <a href="../6_exports_data/dxf_files.html">
+            
+                    
+                    DXF 图纸导出与 CAD/磨刀应用
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.2" data-path="../6_exports_data/csv_files.html">
+            
+                <a href="../6_exports_data/csv_files.html">
+            
+                    
+                    CSV 数据表导出与编程/检测应用
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8" data-path="../7_menus_session/">
+            
+                <a href="../7_menus_session/">
+            
+                    
+                    菜单功能、快捷键与参数管理
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.8.1" data-path="../7_menus_session/menus_shortcuts.html">
+            
+                <a href="../7_menus_session/menus_shortcuts.html">
+            
+                    
+                    菜单栏与快捷键速查
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.2" data-path="../7_menus_session/params_management.html">
+            
+                <a href="../7_menus_session/params_management.html">
+            
+                    
+                    参数文件管理与自动记忆
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9" data-path="./">
+            
+                <a href="./">
+            
+                    
+                    典型设计实战案例
+            
+                </a>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.9.1" data-path="case1_ellipse.html">
+            
+                <a href="case1_ellipse.html">
+            
+                    
+                    案例一：椭圆截面成型刀与单圆弧设计
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.2" data-path="case2_points.html">
+            
+                <a href="case2_points.html">
+            
+                    
+                    案例二：导入截面点表(CSV)与图纸 Table 1/2 对照
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.3" data-path="case3_gothic.html">
+            
+                <a href="case3_gothic.html">
+            
+                    
+                    案例三：双圆弧球道(给定半径 R)与三种刀具方案
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.4" data-path="case4_allowance_pose.html">
+            
+                <a href="case4_allowance_pose.html">
+            
+                    
+                    案例四：预留加工余量与刀柄防干涉调优
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.9.5" data-path="case5_outer_and_vl.html">
+            
+                <a href="case5_outer_and_vl.html">
+            
+                    
+                    案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10" data-path="../9_troubleshooting/">
+            
+                <a href="../9_troubleshooting/">
+            
+                    
+                    常见提示与故障排除
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://github.com/honkit/honkit" target="blank" class="gitbook-link">
+            本书使用 HonKit 发布
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href=".." >案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="85-案例五：钟形壳（ac2600i）与-vl-斜球道（vl10000a）实战">8.5 案例五：钟形壳（<code>AC2600i</code>）与 VL 斜球道（<code>VL10000A</code>）实战</h1>
+<p>自 v2.1.0 起，TrackForm 在全部版本（含默认客户版）中均已开放<strong>全部 6 种工件类型</strong>。本节精选两套新增的典型内置示例，演示<strong>固定节外圈钟形壳</strong>与<strong>VL 斜球道内圈星形套</strong>的关键参数设置、全区域验证与刀颈干涉校验技巧。</p>
+<hr></hr>
+<h2 id="一、固定节钟形壳实战：ac2600i钟形壳参数">一、固定节钟形壳实战：<code>AC2600i_钟形壳_参数</code></h2>
+<h3 id="1-任务背景与图纸关键参数">1. 任务背景与图纸关键参数</h3>
+<p>点击顶部菜单 <strong><code>文件(F) → 载入示例参数 → AC2600i_钟形壳_参数</code></strong>（对应图号 <code>602026001</code>，6 条圆弧球道，盲端内腔结构）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">图纸标注项目</th>
+<th style="text-align:left">图纸数值</th>
+<th style="text-align:left">填入 TrackForm 的关键参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>工件类型与钢球</strong></td>
+<td style="text-align:left">固定节钟形壳，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi mathvariant="normal">∅</mi><mn>18.256</mn></mrow><annotation encoding="application/x-tex">S\varnothing 18.256</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.765em;vertical-align:-0.08167em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord amsrm">∅</span><span class="mord">18.256</span></span></span></span></td>
+<td style="text-align:left"><code>工件类型</code> = <strong><code>钟形壳（固定节）</code></strong>，<code>钢球直径 Dw</code> = <strong><code>18.256</code></strong> mm</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>B-B 截面节圆直径</strong></td>
+<td style="text-align:left"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∅</mi><mn>57.557</mn><mo>±</mo><mn>0.027</mn></mrow><annotation encoding="application/x-tex">\varnothing 57.557 \pm 0.027</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord amsrm">∅</span><span class="mord">57.557</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0.027</span></span></span></span>（距开口 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn></mrow><annotation encoding="application/x-tex">15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">15</span></span></span></span>）</td>
+<td style="text-align:left"><strong><code>PCD 基准面</code> = <code>球道中心 O'</code></strong>，<code>节圆直径 PCD</code> = <strong><code>57.557</code></strong> mm，<code>PCD 偏差</code> = <strong><code>-0.027 / +0.027</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>球道偏移 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">e</span></span></span></span></strong></td>
+<td style="text-align:left">内球面中心距开口 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn></mrow><annotation encoding="application/x-tex">19</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">19</span></span></span></span>，B-B 距开口 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn></mrow><annotation encoding="application/x-tex">15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">15</span></span></span></span></td>
+<td style="text-align:left"><code>球道偏移 e</code> = <strong><code>4.0</code></strong> mm</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>内球面与有效长度</strong></td>
+<td style="text-align:left">内球面 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi mathvariant="normal">∅</mi><mn>64.356</mn></mrow><annotation encoding="application/x-tex">S\varnothing 64.356</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.765em;vertical-align:-0.08167em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord amsrm">∅</span><span class="mord">64.356</span></span></span></span>，盲端球心高 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>22.7</mn></mrow><annotation encoding="application/x-tex">22.7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">22.7</span></span></span></span></td>
+<td style="text-align:left"><code>内球面直径</code> = <strong><code>64.356</code></strong>，<code>球心至开口端面 H</code> = <strong><code>19.0</code></strong>，<code>球道有效长度 L</code> = <strong><code>32.7</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>开口扩口倒角</strong></td>
+<td style="text-align:left"><code>7.4 × 47°</code></td>
+<td style="text-align:left"><strong><code>开口倒角长</code> = <code>7.4</code></strong> mm，<strong><code>开口倒角角</code> = <code>47.0</code></strong> °</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>椭圆截面与公差</strong></td>
+<td style="text-align:left">压力角 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mn>9</mn><mo>∘</mo></msup><mo>±</mo><msup><mn>3</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">39^\circ\pm 3^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.757445em;vertical-align:-0.08333em;"></span><span class="mord">3</span><span class="mord"><span class="mord">9</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span>，相似度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.04</mn></mrow><annotation encoding="application/x-tex">1.04</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1.04</span></span></span></span>，顶隙 <code>0.01~0.039</code></td>
+<td style="text-align:left"><code>椭圆 / 给定相似度</code>，<code>α = 39°</code>，<code>k = 1.04</code>，<code>顶隙 0.01~0.039</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>刀具方案</strong></td>
+<td style="text-align:left">外圈从开口伸入，3 段相切圆弧</td>
+<td style="text-align:left"><code>切入角 β</code> = <strong><code>36.0°</code></strong>，<code>刀柄方向</code> = <strong><code>朝 -Z</code></strong>，<code>圆弧段数</code> = <strong><code>3</code></strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>关键避坑提示</strong>：</p>
+<ol>
+<li><strong>为何选 <code>PCD 基准面 = 球道中心 O'</code>？</strong> B-B 截面经过球道中心 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>O</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">O'</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.751892em;vertical-align:0em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.751892em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span>（距开口 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>−</mo><mi>e</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">H-e = 15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">15</span></span></span></span>）；若误选默认的 <code>球面中心 O</code>，会导致轨迹直径 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>R</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">2R_p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.969438em;vertical-align:-0.286108em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.15139200000000003em;"><span style="top:-2.5500000000000003em;margin-left:-0.00773em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span> 偏大约 <code>0.56 mm</code>（结果栏同时显示换算后的 <code>O 平面 Ø57.00</code> 供核对）。</li>
+<li><strong>为何必须填写 <code>开口倒角 7.4×47°</code>？</strong> 漏填时软件会把内球面延伸至开口端面，导致球道边缘接触角从真实的 <strong><code>81.54°</code></strong> 虚高至 <code>87.4°</code>。</li>
+<li><strong>为何 <code>切入角 β</code> 取 <code>36°</code> 而非 <code>20°</code>？</strong> 圆弧球道在盲端向轴线大幅弯曲，<code>β</code> 过小时刀柄在盲端会朝开口侧壁外翘发生干涉。</li>
+</ol>
+</blockquote>
+<h3 id="2-计算结果与剖面刀颈干涉核对">2. 计算结果与剖面/刀颈干涉核对</h3>
+<p>按 <strong><code>F5</code></strong> 计算后，切换至 <strong><code>Tab 4：工件剖面</code></strong> 与 <strong><code>Tab 6：加工姿态</code></strong> 查看：</p>
+<p><img src="resources/case5_ac2600i_part_pose.png" alt="AC2600i 钟形壳剖面与加工姿态干涉图"></img></p>
+<ul>
+<li><strong>精确刀具全区域反向验证</strong>：<code>Rp = 28.7785</code>、<code>球道边缘接触角 = 81.54°</code>、<code>全区域覆盖 = 100.0%</code>、<code>实际顶隙 = 0.0224 OK</code>、<code>实际接触角 = 39.018° OK</code>、<code>实际 PCD(O') = 57.5570 OK</code>；</li>
+<li><strong>3 段相切圆弧刀具（<code>Tab 2</code>）</strong>：切出偏差仅 <strong><code>0.82 μm</code></strong>（边缘区 <strong><code>0.46 μm</code></strong>、三维过切 <strong><code>-0.26 μm OK</code></strong>），<code>实际顶隙 = 0.0226 OK</code>、<code>实际接触角 = 39.060° OK</code>、<code>实际 PCD = 57.5566 OK</code>；</li>
+<li><strong>刀颈干涉（<code>Tab 6</code> 下方绿线）</strong>：全行程刀颈允许最窄直径 <strong><code>Ø19.0 ≥ 刀头 Ø18.78</code></strong>，无干涉碰撞！</li>
+</ul>
+<hr></hr>
+<h2 id="二、vl-斜球道内圈实战：vl10000a星型套参数">二、VL 斜球道内圈实战：<code>VL10000A_星型套_参数</code></h2>
+<h3 id="1-任务背景与图纸关键参数">1. 任务背景与图纸关键参数</h3>
+<p>点击顶部菜单 <strong><code>文件(F) → 载入示例参数 → VL10000A_星型套_参数</code></strong>（6 条左右旋交替斜球道，双圆弧尖底截面）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">图纸标注项目</th>
+<th style="text-align:left">图纸数值</th>
+<th style="text-align:left">填入 TrackForm 的关键参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>工件类型与斜角</strong></td>
+<td style="text-align:left">VL 星形套，6 条斜球道，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>1</mn><msup><mn>6</mn><mo>∘</mo></msup><mo>±</mo><msup><mn>6</mn><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">6\times 16^\circ\pm 6'</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.757445em;vertical-align:-0.08333em;"></span><span class="mord">1</span><span class="mord"><span class="mord">6</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.751892em;vertical-align:0em;"></span><span class="mord"><span class="mord">6</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.751892em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></td>
+<td style="text-align:left"><code>工件类型</code> = <strong><code>星形套（VL 斜球道）</code></strong>，<code>球道斜角 γ</code> = <strong><code>16.0°</code></strong>，高级参数 <strong><code>球道数</code> = <code>6</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>钢球与 PCD</strong></td>
+<td style="text-align:left"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>w</mi></msub><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">D_w = 21</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">21</span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>PCD</mtext><mo>=</mo><mn>60.955</mn><mo>±</mo><mn>0.015</mn></mrow><annotation encoding="application/x-tex">\text{PCD} = 60.955\pm 0.015</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord text"><span class="mord">PCD</span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">60.955</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0.015</span></span></span></span></td>
+<td style="text-align:left"><code>钢球直径 Dw</code> = <strong><code>21.0</code></strong>，<code>节圆直径 PCD</code> = <strong><code>60.955</code></strong>，<code>PCD 偏差</code> = <strong><code>-0.015 / +0.015</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>双圆弧与跨距</strong></td>
+<td style="text-align:left"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mn>10.87</mn><mo>±</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">R 10.87\pm 0.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mord">10.87</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0.2</span></span></span></span>，接触角 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mn>0</mn><mo>∘</mo></msup><mo>±</mo><msup><mn>5</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">40^\circ\pm 5^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.757445em;vertical-align:-0.08333em;"></span><span class="mord">4</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span>，截形宽度 <code>12.05~14.85</code></td>
+<td style="text-align:left"><code>双圆弧 / 给定半径 R</code>，<code>gothic_r = 10.87</code>，<strong><code>接触角跨距</code> = <code>12.05~14.85</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>工件外形</strong></td>
+<td style="text-align:left">外球面 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi mathvariant="normal">∅</mi><mn>56.5</mn></mrow><annotation encoding="application/x-tex">S\varnothing 56.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.765em;vertical-align:-0.08167em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord amsrm">∅</span><span class="mord">56.5</span></span></span></span>，总宽 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>35</mn></mrow><annotation encoding="application/x-tex">35</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">35</span></span></span></span>（勿误填测量面 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi mathvariant="normal">/</mi><mn>30</mn></mrow><annotation encoding="application/x-tex">5/30</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">5/30</span></span></span></span>）</td>
+<td style="text-align:left"><code>外球面直径</code> = <strong><code>56.5</code></strong>，<code>工件宽度 W</code> = <strong><code>35.0</code></strong>，<code>球心至端面 H</code> = <strong><code>17.5</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>刀具参数</strong></td>
+<td style="text-align:left">切入角 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">20^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">2</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span>，刀尖高按 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>w</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">D_w/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/2</span></span></span></span>，3 段圆弧</td>
+<td style="text-align:left"><code>切入角 β</code> = <strong><code>20.0°</code></strong>，<strong><code>刀尖高度</code> = <code>10.5</code></strong>，<code>圆弧段数</code> = <strong><code>3</code></strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-解读刀尖截断橙色提醒与-3-段圆弧结果">2. 解读“刀尖截断橙色提醒”与 3 段圆弧结果</h3>
+<p>按 <strong><code>F5</code></strong> 计算后，观察 <strong><code>Tab 1：精确刀具</code></strong>（左）与 <strong><code>Tab 2：圆弧刀具</code></strong>（右）：</p>
+<p><img src="resources/case5_vl10000a_tool_arc.png" alt="VL10000A 精确刀具截断提示与 3 段圆弧结果"></img></p>
+<ul>
+<li><strong>橙色提醒（正常可用，不计入报错）</strong>：双圆弧尖底在切入角 <code>20°</code> 下理论接触段最高点延伸至 <strong><code>z = 30.8177 mm</code></strong>，而 <code>刀尖高度 = 10.5 mm</code> 截掉了尖端窄条；<code>Tab 1</code> 用<strong>红色点线 + <code>×</code> 截断点</strong>直观绘出该段。因球道底欠切仅 <strong><code>0.0070 mm</code></strong>、精确刀落座 <strong><code>实际顶隙 = 0.0769 mm</code></strong>（远大于下限 <code>0.02 mm</code>），第 二 分块仅给出<strong>橙色提醒</strong>，侧面工作区不受任何影响！</li>
+<li><strong>3 段相切圆弧结果</strong>：最大偏差 <strong><code>7.08 μm</code></strong>（边缘区 <strong><code>2.83 μm</code></strong>、三维过切 <strong><code>-4.46 μm OK</code></strong>），<code>实际顶隙 = 0.0770 OK</code>、<code>实际接触角 = 41.074° OK</code>、<code>实际跨距 = 13.7978 OK</code>、<code>实际 PCD = 60.9552 OK</code>。</li>
+<li><strong>导出提示</strong>：<code>AC2600i</code> 与 <code>VL10000A</code> 均可直接导出 <strong><code>刀具 DXF</code></strong>、<strong><code>刀具点表 CSV</code></strong>、<strong><code>圆弧刀具 DXF</code></strong> 与 <strong><code>基本轮廓（Table 2）</code></strong>，并在 <strong><code>Tab 7：三维演示</code></strong> 中以真实的 6 条球道（VL 为 3 左旋 + 3 右旋）实时演示加工包络！</li>
+</ul>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="case4_allowance_pose.html" class="navigation navigation-prev " aria-label="Previous page: 案例四：预留加工余量与刀柄防干涉调优">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="../9_troubleshooting/" class="navigation navigation-next " aria-label="Next page: 常见提示与故障排除">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战","level":"1.9.5","depth":2,"next":{"title":"常见提示与故障排除","level":"1.10","depth":1,"path":"9_troubleshooting/README.md","ref":"9_troubleshooting/README.md","articles":[]},"previous":{"title":"案例四：预留加工余量与刀柄防干涉调优","level":"1.9.4","depth":2,"path":"8_workflows_cases/case4_allowance_pose.md","ref":"8_workflows_cases/case4_allowance_pose.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"8_workflows_cases/case5_outer_and_vl.md","mtime":"2026-12-21T06:20:20.623Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-21T06:20:34.306Z"},"basePath":"..","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    <noscript>
+        <style>
+            .honkit-cloak {
+                display: block !important;
+            }
+        </style>
+    </noscript>
+    <script>
+        // Restore sidebar state as critical path for prevent layout shift
+        function __init__getSidebarState(defaultValue){
+            var baseKey = "";
+            var key = baseKey + ":sidebar";
+            try {
+                var value = localStorage[key];
+                if (value === undefined) {
+                    return defaultValue;
+                }
+                var parsed = JSON.parse(value);
+                return parsed == null ? defaultValue : parsed;
+            } catch (e) {
+                return defaultValue;
+            }
+        }
+        function __init__restoreLastSidebarState() {
+            var isMobile = window.matchMedia("(max-width: 600px)").matches;
+            if (isMobile) {
+                // Init last state if not mobile
+                return;
+            }
+            var sidebarState = __init__getSidebarState(true);
+            var book = document.querySelector(".book");
+            // Show sidebar if it enabled
+            if (sidebarState && book) {
+                book.classList.add("without-animation", "with-summary");
+            }
+        }
+
+        try {
+            __init__restoreLastSidebarState();
+        } finally {
+            var book = document.querySelector(".book");
+            book.classList.remove("honkit-cloak");
+        }
+    </script>
+    <script src="../gitbook/gitbook.js"></script>
+    <script src="../gitbook/theme.js"></script>
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+        
+    
+        
+        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
+        
+    
+        
+        <script src="../gitbook/@honkit/honkit-plugin-lunr/lunr.min.js"></script>
+        
+    
+        
+        <script src="../gitbook/@honkit/honkit-plugin-lunr/search-lunr.js"></script>
+        
+    
+        
+        <script src="../gitbook/@honkit/honkit-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    </body>
+</html>
+

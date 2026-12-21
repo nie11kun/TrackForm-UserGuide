@@ -3,7 +3,7 @@
 <html lang="zh-hans" >
     <head>
         <meta charset="UTF-8">
-        <title>球道设计截面 · TrackForm User Guide</title>
+        <title>球道截面 · TrackForm User Guide</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 6.2.6">
@@ -57,7 +57,7 @@
     <link rel="next" href="tab3_part.html" />
     
     
-    <link rel="prev" href="tab1_tool.html" />
+    <link rel="prev" href="tab6_arc.html" />
     
 
     </head>
@@ -337,7 +337,7 @@
                 <a href="tab1_tool.html">
             
                     
-                    精确刀具廓形
+                    精确刀具
             
                 </a>
             
@@ -345,12 +345,25 @@
             
         </li>
     
-        <li class="chapter active" data-level="1.6.2" data-path="tab2_section.html">
+        <li class="chapter " data-level="1.6.2" data-path="tab6_arc.html">
+            
+                <a href="tab6_arc.html">
+            
+                    
+                    圆弧刀具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="1.6.3" data-path="tab2_section.html">
             
                 <a href="tab2_section.html">
             
                     
-                    球道设计截面
+                    球道截面
             
                 </a>
             
@@ -358,25 +371,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.3" data-path="tab3_part.html">
+        <li class="chapter " data-level="1.6.4" data-path="tab3_part.html">
             
                 <a href="tab3_part.html">
             
                     
-                    工件轴向剖面
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.6.4" data-path="tab4_pose.html">
-            
-                <a href="tab4_pose.html">
-            
-                    
-                    加工姿态
+                    工件剖面
             
                 </a>
             
@@ -389,7 +389,7 @@
                 <a href="tab5_sim.html">
             
                     
-                    精确刀具反向仿真
+                    反向仿真
             
                 </a>
             
@@ -397,12 +397,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.6" data-path="tab6_arc.html">
+        <li class="chapter " data-level="1.6.6" data-path="tab4_pose.html">
             
-                <a href="tab6_arc.html">
+                <a href="tab4_pose.html">
             
                     
-                    圆弧近似刀具
+                    加工姿态
             
                 </a>
             
@@ -584,6 +584,19 @@
             
         </li>
     
+        <li class="chapter " data-level="1.9.5" data-path="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                <a href="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                    
+                    案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -632,7 +645,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href=".." >球道设计截面</a>
+        <a href=".." >球道截面</a>
     </h1>
 </div>
 
@@ -647,8 +660,8 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="52-tab-2：球道设计截面-ctrl2">5.2 Tab 2：球道设计截面 (<code>Ctrl+2</code>)</h1>
-<p><strong><code>球道设计截面</code></strong> 标签页展示垂直于球道中心轨迹切开的<strong>球道法向设计截面【理论值】（Normal Cross-Section）</strong>，与零件图纸上的“球道法向截面放大图”完全对应：</p>
+                                <h1 id="53-tab-3：球道截面-ctrl3">5.3 Tab 3：球道截面 (<code>Ctrl+3</code>)</h1>
+<p><strong><code>球道截面</code></strong> 标签页展示垂直于球道中心轨迹切开的<strong>球道法向设计截面【理论值】（Normal Cross-Section）</strong>，与零件图纸上的“球道法向截面放大图”完全对应：</p>
 <ul>
 <li>直观核对球道截面几何形状、<strong>接触角 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></strong>（及上下限范围）与<strong>接触点</strong>；</li>
 <li>核对<strong>接触角跨距</strong>、<strong>相似度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span></strong> 以及左上角独立放大的<strong>球道底部顶隙 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">c</span></span></span></span></strong>。</li>
@@ -656,7 +669,7 @@
 <hr></hr>
 <h2 id="一、椭圆截面与点表截面视图解读">一、椭圆截面与点表截面视图解读</h2>
 <p>当 <code>截面类型</code> 选择 <code>椭圆</code> 或 <code>点表(CSV)</code> 时，图表显示如下：</p>
-<p><img src="resources/tab2_section_ellipse.png" alt="Tab 2 球道设计截面（椭圆）"></img></p>
+<p><img src="resources/tab2_section_ellipse.png" alt="Tab 3 球道截面（椭圆）"></img></p>
 <h3 id="1-标题栏摘要与坐标系定义">1. 标题栏摘要与坐标系定义</h3>
 <ul>
 <li><strong>顶部标题栏</strong>：直接汇总当前截面类型及三项核心理论指标，例如：
@@ -723,12 +736,12 @@
 
             
                 
-                <a href="tab1_tool.html" class="navigation navigation-prev " aria-label="Previous page: 精确刀具廓形">
+                <a href="tab6_arc.html" class="navigation navigation-prev " aria-label="Previous page: 圆弧刀具">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
                 
-                <a href="tab3_part.html" class="navigation navigation-next " aria-label="Next page: 工件轴向剖面">
+                <a href="tab3_part.html" class="navigation navigation-next " aria-label="Next page: 工件剖面">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -739,7 +752,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"球道设计截面","level":"1.6.2","depth":2,"next":{"title":"工件轴向剖面","level":"1.6.3","depth":2,"path":"5_tabs_charts/tab3_part.md","ref":"5_tabs_charts/tab3_part.md","articles":[]},"previous":{"title":"精确刀具廓形","level":"1.6.1","depth":2,"path":"5_tabs_charts/tab1_tool.md","ref":"5_tabs_charts/tab1_tool.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"5_tabs_charts/tab2_section.md","mtime":"2026-12-16T03:37:11.343Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-16T03:37:23.403Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"球道截面","level":"1.6.3","depth":2,"next":{"title":"工件剖面","level":"1.6.4","depth":2,"path":"5_tabs_charts/tab3_part.md","ref":"5_tabs_charts/tab3_part.md","articles":[]},"previous":{"title":"圆弧刀具","level":"1.6.2","depth":2,"path":"5_tabs_charts/tab6_arc.md","ref":"5_tabs_charts/tab6_arc.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"5_tabs_charts/tab2_section.md","mtime":"2026-12-21T06:20:20.621Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-21T06:20:34.306Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

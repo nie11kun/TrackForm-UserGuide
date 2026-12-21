@@ -55,7 +55,7 @@
 
     
     
-    <link rel="prev" href="../8_workflows_cases/case4_allowance_pose.html" />
+    <link rel="prev" href="../8_workflows_cases/case5_outer_and_vl.html" />
     
 
     </head>
@@ -335,7 +335,7 @@
                 <a href="../5_tabs_charts/tab1_tool.html">
             
                     
-                    精确刀具廓形
+                    精确刀具
             
                 </a>
             
@@ -343,12 +343,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab2_section.html">
+        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab6_arc.html">
+            
+                <a href="../5_tabs_charts/tab6_arc.html">
+            
+                    
+                    圆弧刀具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab2_section.html">
             
                 <a href="../5_tabs_charts/tab2_section.html">
             
                     
-                    球道设计截面
+                    球道截面
             
                 </a>
             
@@ -356,25 +369,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab3_part.html">
+        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab3_part.html">
             
                 <a href="../5_tabs_charts/tab3_part.html">
             
                     
-                    工件轴向剖面
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab4_pose.html">
-            
-                <a href="../5_tabs_charts/tab4_pose.html">
-            
-                    
-                    加工姿态
+                    工件剖面
             
                 </a>
             
@@ -387,7 +387,7 @@
                 <a href="../5_tabs_charts/tab5_sim.html">
             
                     
-                    精确刀具反向仿真
+                    反向仿真
             
                 </a>
             
@@ -395,12 +395,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab6_arc.html">
+        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab4_pose.html">
             
-                <a href="../5_tabs_charts/tab6_arc.html">
+                <a href="../5_tabs_charts/tab4_pose.html">
             
                     
-                    圆弧近似刀具
+                    加工姿态
             
                 </a>
             
@@ -582,6 +582,19 @@
             
         </li>
     
+        <li class="chapter " data-level="1.9.5" data-path="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                <a href="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                    
+                    案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -661,9 +674,19 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>“&lt;工件类型&gt;”尚在开发中，当前版本只支持“星形套（固定节）”。</code></strong></td>
-<td style="text-align:left">在客户发行版中切换了扩展工件类型并点击计算或导出零件 DXF/Table 1。</td>
-<td style="text-align:left">客户发行版完整开放 <strong><code>星形套（固定节）</code></strong>；请切换回 <code>星形套（固定节）</code>。</td>
+<td style="text-align:left"><strong><code>球道偏移 e 绝对值必须小于钢球中心轨迹半径 Rp</code></strong></td>
+<td style="text-align:left"><code>PCD 基准面 = 球道中心 O'</code> 时，偏移 <code>e</code> 不小于 <code>PCD/2</code>。</td>
+<td style="text-align:left">核对 <code>PCD 基准面</code> 是否选错（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi></mrow><annotation encoding="application/x-tex">O</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span></span></span></span> 还是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>O</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">O'</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.751892em;vertical-align:0em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.751892em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span>）、<code>节圆直径 PCD</code> 与 <code>球道偏移 e</code>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>开口倒角长必须小于球道有效长度 L</code></strong> / <strong><code>开口倒角终点超出内球面范围</code></strong> / <strong><code>开口倒角角应在 1°~85° 之间</code></strong></td>
+<td style="text-align:left">钟形壳 <code>开口倒角长</code> 或 <code>开口倒角角</code> 超出有效几何范围。</td>
+<td style="text-align:left">核对图纸开口倒角尺寸与 <code>球心至开口端面 H</code>、<code>内球面直径</code>（无倒角时 <code>开口倒角长</code> 填 <code>0</code>）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>球道数应为 3 ~ 12（填 0 表示自动）</code></strong> / <strong><code>VL 斜球道…球道数必须为偶数</code></strong></td>
+<td style="text-align:left">高级参数 <code>球道数</code> 越界，或 VL 斜球道填了奇数（如 <code>5</code>）。</td>
+<td style="text-align:left">按图纸填入 <code>3 ~ 12</code>（VL 填偶数，如 <code>6</code> 或 <code>8</code>），或填 <code>0</code> 自动匹配。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>钢球直径 Dw 必须大于 0</code></strong></td>
@@ -773,14 +796,29 @@
 <td style="text-align:left">切入角过大或点表曲率异常导致刀刃回折或空间包络过切。<br></br><strong>消除方法</strong>：减小基本参数 <strong><code>切入角 β</code></strong>（例如从 <code>45°</code> 降至 <code>36°</code>）。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>请提高刀尖高度（最高到 X.XXXX 时不截断）</code></strong></td>
-<td style="text-align:center"><strong>■ 三（精确刀仿真）</strong></td>
-<td style="text-align:left"><code>刀尖高度</code> 低于接触段最高点，且截去过多导致钢球落座后 <strong><code>实际顶隙</code></strong> 低于 <code>顶隙下限</code>（未低于下限时只提示留料而不报错）。<br></br><strong>消除方法</strong>：展开 <code>▸ 高级参数 → 刀尖与廓形</code>，将 <strong><code>刀尖高度</code></strong> 调大。</td>
+<td style="text-align:left"><strong><code>全区域覆盖 不完整!</code></strong> / <strong><code>有 N 个截面点未切到或偏差超 ±2 mm</code></strong> / <strong><code>精确刀具接触段未覆盖到球面/工作面交线</code></strong></td>
+<td style="text-align:center"><strong>■ 三（全区域验证）</strong></td>
+<td style="text-align:left">精确刀具未完整覆盖从球道底到工作面交线的区域（可能边缘漏切）。<br></br><strong>消除方法</strong>：核对工作面直径、<code>边缘延伸</code>、<code>切入角 β</code> 或点表范围是否覆盖到工作面。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>侧面/近球面边缘区偏差 偏大! / 超差!</code></strong> / <strong><code>三维过切校验 最小间隙 过切!</code></strong></td>
+<td style="text-align:center"><strong>■ 三 / ■ 四（全区域验证）</strong></td>
+<td style="text-align:left">侧面或近工作面边缘区偏差超出限值，或圆弧刀具三维过切超过 <code>-轮廓度公差/2</code>。<br></br><strong>消除方法</strong>：核对切入角、增大 <code>圆弧段数</code> 或调整 <code>单圆弧求法</code> 与 <code>取整位数</code>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>提醒：刀尖高度 ... 低于接触段最高点…</code></strong>（<strong>橙色</strong>，不计入顶部报错）</td>
+<td style="text-align:center"><strong>■ 二（精确刀具）</strong></td>
+<td style="text-align:left">刀尖高度截断了一小段切球道底的刃口（双圆弧截面常见），但 <code>实际顶隙</code> 仍合格。<br></br><strong>说明</strong>：Tab 1 以红点线 + <code>×</code> 标出被截段；只要实际顶隙合格即可放心使用。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>请提高刀尖高度（最高到 X.XXXX 时不截断）</code></strong>（<strong>红色</strong>）</td>
+<td style="text-align:center"><strong>顶部 / ■ 三</strong></td>
+<td style="text-align:left"><code>刀尖高度</code> 截去过多导致钢球落座后 <strong><code>实际顶隙</code></strong> 低于 <code>顶隙下限</code>。<br></br><strong>消除方法</strong>：展开 <code>▸ 高级参数 → 刀尖与廓形</code>，将 <strong><code>刀尖高度</code></strong> 调大。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>刀头尾端直径 ... 碰工件!</code></strong> / <strong><code>刀柄端面距开口端面 ... 伸入工件!</code></strong></td>
 <td style="text-align:center"><strong>■ 三（工件干涉）</strong></td>
-<td style="text-align:left">扩展工件下全行程扫描发现刀头尾端或刀柄端面触碰工件边界。<br></br><strong>消除方法</strong>：查看 <strong>Tab 4 加工姿态</strong> 下方绿色允许曲线，增大 <code>球心距 L</code>、减小切入角 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span></span></span></span> 或缩小刀颈外径。</td>
+<td style="text-align:left">非固定节星形套下全行程扫描发现刀头尾端或刀柄端面触碰工件边界。<br></br><strong>消除方法</strong>：查看 <strong>Tab 6 加工姿态</strong> 下方绿色允许曲线，增大 <code>球心距 L</code>、减小/调整切入角 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span></span></span></span>（如钟形壳取 <code>36°</code>）或缩小刀颈外径。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>与设计截面偏差 = ... 超差!</code></strong><br></br>（含双圆弧提示 <code>单圆弧精确拟合做不出...</code>）</td>
@@ -857,7 +895,7 @@
 
             
                 
-                <a href="../8_workflows_cases/case4_allowance_pose.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page: 案例四：预留加工余量与刀柄防干涉调优">
+                <a href="../8_workflows_cases/case5_outer_and_vl.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page: 案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -869,7 +907,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"常见提示与故障排除","level":"1.10","depth":1,"previous":{"title":"案例四：预留加工余量与刀柄防干涉调优","level":"1.9.4","depth":2,"path":"8_workflows_cases/case4_allowance_pose.md","ref":"8_workflows_cases/case4_allowance_pose.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"9_troubleshooting/README.md","mtime":"2026-12-16T03:37:11.349Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-16T03:37:23.403Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"常见提示与故障排除","level":"1.10","depth":1,"previous":{"title":"案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战","level":"1.9.5","depth":2,"path":"8_workflows_cases/case5_outer_and_vl.md","ref":"8_workflows_cases/case5_outer_and_vl.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"9_troubleshooting/README.md","mtime":"2026-12-21T06:20:20.629Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-21T06:20:34.306Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

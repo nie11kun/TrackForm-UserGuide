@@ -337,7 +337,7 @@
                 <a href="../5_tabs_charts/tab1_tool.html">
             
                     
-                    精确刀具廓形
+                    精确刀具
             
                 </a>
             
@@ -345,12 +345,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab2_section.html">
+        <li class="chapter " data-level="1.6.2" data-path="../5_tabs_charts/tab6_arc.html">
+            
+                <a href="../5_tabs_charts/tab6_arc.html">
+            
+                    
+                    圆弧刀具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab2_section.html">
             
                 <a href="../5_tabs_charts/tab2_section.html">
             
                     
-                    球道设计截面
+                    球道截面
             
                 </a>
             
@@ -358,25 +371,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.3" data-path="../5_tabs_charts/tab3_part.html">
+        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab3_part.html">
             
                 <a href="../5_tabs_charts/tab3_part.html">
             
                     
-                    工件轴向剖面
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.6.4" data-path="../5_tabs_charts/tab4_pose.html">
-            
-                <a href="../5_tabs_charts/tab4_pose.html">
-            
-                    
-                    加工姿态
+                    工件剖面
             
                 </a>
             
@@ -389,7 +389,7 @@
                 <a href="../5_tabs_charts/tab5_sim.html">
             
                     
-                    精确刀具反向仿真
+                    反向仿真
             
                 </a>
             
@@ -397,12 +397,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab6_arc.html">
+        <li class="chapter " data-level="1.6.6" data-path="../5_tabs_charts/tab4_pose.html">
             
-                <a href="../5_tabs_charts/tab6_arc.html">
+                <a href="../5_tabs_charts/tab4_pose.html">
             
                     
-                    圆弧近似刀具
+                    加工姿态
             
                 </a>
             
@@ -584,6 +584,19 @@
             
         </li>
     
+        <li class="chapter " data-level="1.9.5" data-path="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                <a href="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                    
+                    案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -650,8 +663,8 @@
                                 <h1 id="界面布局与基本操作">界面布局与基本操作</h1>
 <p>TrackForm 采用直观的<strong>“左控右图”</strong>工程界面布局：</p>
 <ul>
-<li><strong>左侧控制区</strong>：集中完成 <strong>46 项参数输入</strong>、一键计算触发、6 类文件导出与结构化数值结果核对；</li>
-<li><strong>右侧图形区</strong>：通过 <strong>7 个专业图形页签（含 OpenGL 硬件加速三维演示）</strong>，全方位展示刀具廓形、球道截面、零件剖面、加工姿态、反向落座仿真、圆弧近似误差与三维加工动画。</li>
+<li><strong>左侧控制区</strong>：集中完成 <strong>50 项参数输入</strong>、一键计算触发、6 类文件导出与结构化数值结果核对；</li>
+<li><strong>右侧图形区</strong>：通过 <strong>7 个专业图形页签（按“刀具设计 → 工件几何 → 仿真与加工”重排，含 OpenGL 硬件加速三维演示）</strong>，全方位展示精确刀具、圆弧刀具、球道截面、工件剖面、反向仿真、加工姿态与三维加工动画。</li>
 </ul>
 <p><img src="resources/ui_main_annotated.png" alt="软件主界面六大分区导览"></img></p>
 <h2 id="1-六大功能分区概览">1. 六大功能分区概览</h2>
@@ -666,23 +679,23 @@
 <tbody>
 <tr>
 <td style="text-align:center"><strong>① 顶部菜单栏</strong></td>
-<td style="text-align:left">包含 <strong>文件(F)</strong>、<strong>计算(C)</strong>、<strong>导出(E)</strong>、<strong>视图(V)</strong>、<strong>帮助(H)</strong> 五大菜单：<br></br>• 支持参数载入/保存、按工件类型分组的内置示例调用（如星形套 <strong><code>AC3300-G_星形套_参数</code></strong>；内部版另附 <code>AC10000_星形套_参数</code>、<code>Nexteer_34205673_星形套_参数</code>、<code>AC0706-E_星形套_参数</code> 及斜筒形壳 <code>EVL12508M.0F2-1_斜筒形壳_参数</code>）与恢复默认设置；<br></br>• 提供结果窗口展开、高级参数折叠、页签切换（<code>Ctrl+1</code> ~ <code>Ctrl+7</code>）、打开在线手册与数据文件夹等入口。</td>
+<td style="text-align:left">包含 <strong>文件(F)</strong>、<strong>计算(C)</strong>、<strong>导出(E)</strong>、<strong>视图(V)</strong>、<strong>帮助(H)</strong> 五大菜单：<br></br>• 支持参数载入/保存、按工件类型分组的内置示例调用（全部 <strong>7 套</strong>示例：固定节星形套 <code>AC3300-G</code> / <code>AC10000</code> / <code>Nexteer_34205673</code> / <code>AC0706-E</code>、固定节钟形壳 <code>AC2600i</code>、VL 星形套 <code>VL10000A</code>、VL 斜筒形壳 <code>EVL12508M.0F2-1</code>；客户版安装包默认附带公开示例 <code>AC3300-G</code>）与恢复默认设置；<br></br>• 提供结果窗口展开、高级参数折叠、页签切换（<code>Ctrl+1</code> ~ <code>Ctrl+7</code>）、打开在线手册与数据文件夹等入口。</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>② 输入参数区</strong></td>
-<td style="text-align:left">按 <strong><code>参数名称 / 输入框 / 单位</code></strong> 三列整齐排列，全软件共 <strong>46 项工程参数</strong>：<br></br>• 上方为决定齿形的 <strong>基本参数</strong>（4 个分组，<strong>21 项</strong>，含 <code>工件类型</code> 与 <code>球道斜角 γ</code>）；<br></br>• 下方为可展开/折叠的 <strong>▸ 高级参数</strong>（6 个分组，<strong>25 项</strong>）；<br></br>• 面板高度自适应，支持鼠标滚轮平滑滚动且自动防误改下拉框。</td>
+<td style="text-align:left">按 <strong><code>参数名称 / 输入框 / 单位</code></strong> 三列整齐排列，全软件共 <strong>50 项工程参数</strong>：<br></br>• 上方为决定齿形的 <strong>基本参数</strong>（4 个分组，<strong>24 项</strong>，含 <code>工件类型</code>、<code>PCD 基准面</code>、<code>球道斜角 γ</code>、钟形壳 <code>开口倒角长 / 角</code>）；<br></br>• 下方为可展开/折叠的 <strong>▸ 高级参数</strong>（6 个分组，<strong>26 项</strong>，含 <code>球道数</code>）；<br></br>• 面板高度自适应，支持鼠标滚轮/触控板平滑滚动且自动防误改下拉框。</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>③ 计算与导出区</strong></td>
-<td style="text-align:left">• 顶部为醒目的绿色 <strong>▶ 计算 (F5)</strong> 大按钮（计算期间右侧图形区自动显示进度遮罩与旋转圆弧）；<br></br>• 下方为两列排布的 <strong>6 个导出按钮</strong>（一键导出 3 种 DXF 图纸与 3 种 CSV 表格）。</td>
+<td style="text-align:left">• 顶部为醒目的绿色 <strong>▶ 计算 (F5)</strong> 大按钮（计算期间右侧图形区自动显示进度遮罩与旋转圆弧）；<br></br>• 下方为两列排布的 <strong>6 个导出按钮</strong>（一键导出 3 种 DXF 图纸与 3 种 CSV 表格；其中零件截面 DXF 与 Table 1 限 <code>星形套（固定节）</code> 提供）。</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>④ 计算结果区</strong></td>
-<td style="text-align:left">• 顶部置顶显示 <strong><code>■ 校验结论</code></strong>（<code>全部校验通过</code> 或标红汇总所有超差/干涉警示项）；<br></br>• 下方按 <strong><code>■ 一</code> ~ <code>■ 五</code> 五大分块</strong>输出【理论值】与【实际值·仿真】（含钢球实际落座指标、工件与刀具干涉校验、刃口四分段）；<br></br>• 点击标题栏右侧 <strong><code>⤢ 展开</code></strong>（或<strong>双击文本框</strong>）可在独立宽窗口中以<strong>四列对齐斑马纹表格</strong>查看，支持 <strong><code>Ctrl+F</code> 查找</strong>与<strong>一键复制粘贴到 Excel</strong>。</td>
+<td style="text-align:left">• 顶部置顶显示 <strong><code>■ 校验结论</code></strong>（<code>全部校验通过</code> 或标红汇总所有超差/干涉警示项；橙色提醒不计入报错）；<br></br>• 下方按 <strong><code>■ 一</code> ~ <code>■ 五</code> 五大分块</strong>输出【理论值】与【实际值·仿真】（含全区域反向验证、钢球实际落座、工件与刀具干涉校验、刃口四分段）；<br></br>• 点击标题栏右侧 <strong><code>⤢ 展开</code></strong>（或<strong>双击文本框</strong>）可在独立宽窗口中以<strong>四列对齐斑马纹表格</strong>查看，支持 <strong><code>Ctrl+F</code> 查找</strong>与<strong>一键复制粘贴到 Excel</strong>。</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>⑤ 七大图形页签</strong></td>
-<td style="text-align:left">包含 <strong>精确刀具廓形</strong>、<strong>球道设计截面</strong>、<strong>工件轴向剖面</strong>、<strong>加工姿态</strong>、<strong>精确刀具反向仿真</strong>、<strong>圆弧近似刀具</strong> 与 <strong>三维演示</strong> 共 <strong>7 个页签</strong>：<br></br>• 支持鼠标点击或快捷键 <code>Ctrl+1</code> ~ <code>Ctrl+7</code> 快速切换；<br></br>• <strong>2D 页签交互</strong>：支持滚轮以光标为中心缩放、左键/中键拖动平移、左键双击复原（多子图与内嵌放大窗各自独立操作）；<br></br>• <strong>子图放大查看</strong>：悬停任意 2D 子图右上角浮现 <strong><code>⤢</code> 展开按钮</strong>，点击可铺满大窗口（<code>Esc</code> / <code>✕</code> / 点暗处关闭）；<br></br>• <strong>3D 三维演示页签</strong>：支持左键旋转视角、右键平移、滚轮缩放、左键双击复原、模式切换与连续/逐帧摆动播放。</td>
+<td style="text-align:left">包含 <strong><code>精确刀具</code></strong>、<strong><code>圆弧刀具</code></strong>、<strong><code>球道截面</code></strong>、<strong><code>工件剖面</code></strong>、<strong><code>反向仿真</code></strong>、<strong><code>加工姿态</code></strong> 与 <strong><code>三维演示</code></strong> 共 <strong>7 个页签</strong>：<br></br>• 支持鼠标点击或快捷键 <code>Ctrl+1</code> ~ <code>Ctrl+7</code> 快速切换；<br></br>• <strong>2D 页签交互</strong>：支持滚轮以光标为中心缩放、左键/中键拖动平移、左键双击复原（多子图与内嵌放大窗各自独立操作）；<br></br>• <strong>子图放大查看</strong>：悬停任意 2D 子图右上角浮现 <strong><code>⤢</code> 展开按钮</strong>，点击可铺满大窗口（<code>Esc</code> / <code>✕</code> / 点暗处关闭）；<br></br>• <strong>3D 三维演示页签</strong>：支持左键旋转视角、右键平移、滚轮缩放、左键双击复原、模式切换与连续/逐帧摆动播放。</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>⑥ 图表导航工具栏</strong></td>
@@ -696,8 +709,8 @@
 <p>填写参数时若对某个尺寸定义或图纸位置不确定，将<strong>鼠标指针悬停在参数名称或输入框上约 0.4 秒</strong>，右侧即会弹出图文提示卡片：</p>
 <p><img src="resources/ui_hover_tip_demo.png" alt="鼠标悬停图文提示卡片演示"></img></p>
 <ul>
-<li><strong>随 <code>工件类型</code> 实时切换示意图</strong>：上方几何图由后台按您当前选定的 <strong><code>工件类型</code></strong>（固定节星形套 / 钟形壳、DO 直球道、VL 斜球道等）真实绘制，并用<strong>红色（<code>#d62728</code>）</strong>精准标出该参数位置；</li>
-<li><strong>下方三段式说明</strong>：<ul>
+<li><strong>随 <code>工件类型</code> 实时切换与高分屏自适应</strong>：上方几何图由后台按您当前选定的 <strong><code>工件类型</code></strong>（固定节星形套 / 钟形壳、DO 直球道、VL 斜球道等）真实绘制，并用<strong>红色（<code>#d62728</code>）</strong>精准标出该参数位置；v2.1.0 已修复高分屏 DPI 渲染时机，在 2K / 4K 屏幕上同样清晰锐利；</li>
+<li><strong>下方三段式说明（重点加粗与警示红字高亮）</strong>：<ul>
 <li><strong>【含义】</strong>：物理定义、正负号约定与单位；</li>
 <li><strong>【设置】</strong>：如何对照零件图填写及常见数值范围；</li>
 <li><strong>【影响】</strong>：修改该参数对刀具齿形、外形干涉或校验结果的影响；</li>
@@ -709,17 +722,18 @@
 <ul>
 <li><strong>按 <code>工件类型</code> 自动适配</strong>：切换 <strong><code>工件类型</code></strong>（共 6 种：<code>星形套（固定节）</code>、<code>钟形壳（固定节）</code>、<code>星形套（DO 直球道）</code>、<code>筒形壳（DO 直球道）</code>、<code>星形套（VL 斜球道）</code>、<code>斜筒形壳（VL 斜球道）</code>）时：<ul>
 <li>外形参数名称与说明自动切换为对应结构尺寸（如 <code>外球面直径 / 内球面直径 / 内孔直径</code>、<code>工件宽度 W / 球道有效长度 L</code>、<code>球心至端面 H / 系统面至开口端面 H</code>），导出按钮文字同步变为 <code>&lt;零件名&gt;截面 DXF</code>；</li>
-<li>仅在适用的工件类型下显示专用参数（例如 <strong><code>球道斜角 γ</code></strong> 仅 <code>VL 斜球道</code> 显示，<code>内孔直径</code> 仅内圈星形套显示，<code>球道偏移</code> 在圆柱内孔外圈下隐藏）；</li>
-<li><em>注：当前客户发行版完整开放 <code>星形套（固定节）</code>；选其余“开发中”类型点击计算时将提示 <code>“&lt;类型&gt;”尚在开发中，当前版本只支持“星形套（固定节）”。</code>。</em></li>
+<li>仅在适用的工件类型下显示专用参数（例如 <strong><code>PCD 基准面</code></strong> 仅圆弧球道显示，<strong><code>开口倒角长 / 开口倒角角</code></strong> 仅 <code>钟形壳（固定节）</code> 显示，<strong><code>球道斜角 γ</code></strong> 仅 <code>VL 斜球道</code> 显示，<code>内孔直径</code> 仅内圈星形套显示，<code>球道偏移</code> 在圆柱内孔外圈下隐藏）；</li>
+<li><em>开放说明：自 v2.1.0 起，全部 6 种工件类型均已在所有版本（含默认客户版）开放计算、7 大页签与 4 项导出；仅 <code>星形套（固定节）</code> 额外提供零件截面 DXF 与 Table 1 方程常数，其余类型点击这两项导出时会提示 <code>“&lt;类型&gt;”暂不提供&lt;项目&gt;导出。</code>。</em></li>
 </ul>
 </li>
 <li><strong>按 <code>截面类型</code> 与 <code>定义方式</code> 切换</strong>：在 <strong><code>② 球道法向截面</code></strong> 分组中，自动隐藏无关输入框，<strong>只保留当前模式所需项</strong>：</li>
 </ul>
 <p><img src="resources/ui_section_modes_compare.png" alt="不同截面模式下的参数动态切换"></img></p>
 <ul>
-<li><strong>在 <code>▸ 高级参数 → 圆弧近似</code> 分组中</strong>：<ul>
+<li><strong>在 <code>▸ 高级参数 → 圆弧近似 / 导出</code> 分组中</strong>：<ul>
 <li>当 <code>圆弧段数 = 1</code>（单圆弧）时显示 <code>单圆弧求法</code>（<code>拟合精确廓形</code> / <code>按审核优化</code>）；</li>
 <li>当 <code>单圆弧求法 = 按审核优化</code> 时，进一步显示 <strong><code>审核优化目标</code></strong>（<code>贴合设计截面</code> / <code>审核范围硬约束</code> / <code>审核范围中值</code>）；</li>
+<li><strong><code>基本轮廓终点</code></strong> 仅在 <code>星形套（固定节）</code> 且 <code>圆弧段数 = 1</code> 时显示；</li>
 <li>当 <code>圆弧段数 = 2 ~ 5</code>（多段相切圆弧）时，自动隐藏单圆弧专属选项。</li>
 </ul>
 </li>
@@ -780,7 +794,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"界面布局与基本操作","level":"1.2.2","depth":2,"next":{"title":"三分钟快速上手","level":"1.2.3","depth":2,"path":"1_getting_started/quickstart.md","ref":"1_getting_started/quickstart.md","articles":[]},"previous":{"title":"软件安装与启动","level":"1.2.1","depth":2,"path":"1_getting_started/installation.md","ref":"1_getting_started/installation.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"1_getting_started/ui_overview.md","mtime":"2026-12-16T03:37:11.328Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-16T03:37:23.403Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"界面布局与基本操作","level":"1.2.2","depth":2,"next":{"title":"三分钟快速上手","level":"1.2.3","depth":2,"path":"1_getting_started/quickstart.md","ref":"1_getting_started/quickstart.md","articles":[]},"previous":{"title":"软件安装与启动","level":"1.2.1","depth":2,"path":"1_getting_started/installation.md","ref":"1_getting_started/installation.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"1_getting_started/ui_overview.md","mtime":"2026-12-21T06:20:20.605Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-21T06:20:34.306Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

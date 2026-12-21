@@ -3,7 +3,7 @@
 <html lang="zh-hans" >
     <head>
         <meta charset="UTF-8">
-        <title>圆弧近似刀具 · TrackForm User Guide</title>
+        <title>圆弧刀具 · TrackForm User Guide</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 6.2.6">
@@ -54,10 +54,10 @@
     <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
 
     
-    <link rel="next" href="tab7_scene3d.html" />
+    <link rel="next" href="tab2_section.html" />
     
     
-    <link rel="prev" href="tab5_sim.html" />
+    <link rel="prev" href="tab1_tool.html" />
     
 
     </head>
@@ -337,7 +337,7 @@
                 <a href="tab1_tool.html">
             
                     
-                    精确刀具廓形
+                    精确刀具
             
                 </a>
             
@@ -345,12 +345,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.2" data-path="tab2_section.html">
+        <li class="chapter active" data-level="1.6.2" data-path="tab6_arc.html">
+            
+                <a href="tab6_arc.html">
+            
+                    
+                    圆弧刀具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.3" data-path="tab2_section.html">
             
                 <a href="tab2_section.html">
             
                     
-                    球道设计截面
+                    球道截面
             
                 </a>
             
@@ -358,25 +371,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6.3" data-path="tab3_part.html">
+        <li class="chapter " data-level="1.6.4" data-path="tab3_part.html">
             
                 <a href="tab3_part.html">
             
                     
-                    工件轴向剖面
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.6.4" data-path="tab4_pose.html">
-            
-                <a href="tab4_pose.html">
-            
-                    
-                    加工姿态
+                    工件剖面
             
                 </a>
             
@@ -389,7 +389,7 @@
                 <a href="tab5_sim.html">
             
                     
-                    精确刀具反向仿真
+                    反向仿真
             
                 </a>
             
@@ -397,12 +397,12 @@
             
         </li>
     
-        <li class="chapter active" data-level="1.6.6" data-path="tab6_arc.html">
+        <li class="chapter " data-level="1.6.6" data-path="tab4_pose.html">
             
-                <a href="tab6_arc.html">
+                <a href="tab4_pose.html">
             
                     
-                    圆弧近似刀具
+                    加工姿态
             
                 </a>
             
@@ -584,6 +584,19 @@
             
         </li>
     
+        <li class="chapter " data-level="1.9.5" data-path="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                <a href="../8_workflows_cases/case5_outer_and_vl.html">
+            
+                    
+                    案例五：钟形壳（开口倒角与 O' 基准面）与 VL 斜球道实战
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -632,7 +645,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href=".." >圆弧近似刀具</a>
+        <a href=".." >圆弧刀具</a>
     </h1>
 </div>
 
@@ -647,10 +660,10 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="56-tab-6：圆弧近似刀具-ctrl6">5.6 Tab 6：圆弧近似刀具 (<code>Ctrl+6</code>)</h1>
+                                <h1 id="52-tab-2：圆弧刀具-ctrl2">5.2 Tab 2：圆弧刀具 (<code>Ctrl+2</code>)</h1>
 <p>在实际生产中，制造和检测一把“自由曲线成型刀”成本较高，而在数控工具磨床或砂轮修整器上加工<strong>单圆弧</strong>或<strong>多段相切圆弧</strong>则非常简便。</p>
-<p><strong><code>圆弧近似刀具</code></strong> 标签页通过<strong>上二、下三共 5 个子图</strong>，全方位展示圆弧近似刀具（支持 <strong><code>1</code> 段单圆弧</strong>与 <strong><code>2~5</code> 段相切圆弧</strong>，以及 <strong><code>拟合精确廓形</code></strong> 与 <strong><code>按审核优化</code></strong> 两种单圆弧求法）的磨刀尺寸、切出球道的钢球实际落座状态、球道底局部放大、球道法向偏差及刀具半径差。</p>
-<p><img src="resources/tab6_arc.png" alt="Tab 6 圆弧近似刀具详解（默认椭圆截面 + 单圆弧）"></img></p>
+<p><strong><code>圆弧刀具</code></strong> 标签页（自 v2.1.0 起移至第 2 位，快捷键 <strong><code>Ctrl+2</code></strong>）通过<strong>上二、下三共 5 个子图</strong>，全方位展示圆弧近似刀具（支持 <strong><code>1</code> 段单圆弧</strong>与 <strong><code>2~5</code> 段相切圆弧</strong>，以及 <strong><code>拟合精确廓形</code></strong> 与 <strong><code>按审核优化</code></strong> 两种单圆弧求法）的磨刀尺寸、切出球道的钢球实际落座状态、球道底局部放大、球道法向偏差及刀具半径差。</p>
+<p><img src="resources/tab6_arc.png" alt="Tab 2 圆弧刀具详解（默认椭圆截面 + 单圆弧）"></img></p>
 <hr></hr>
 <h2 id="一、五子图布局（上二--下三）与各自含义">一、五子图布局（上二 + 下三）与各自含义</h2>
 <h3 id="1-左上图：单圆弧刀具（取整后，磨刀尺寸）（左半刃口四分段--右半刀尖可延伸--立体圆柱段）">1. 左上图：<code>单圆弧刀具（取整后，磨刀尺寸）</code>（左半刃口四分段 + 右半刀尖可延伸 + 立体圆柱段）</h3>
@@ -672,12 +685,16 @@
 <li>在右半刃口刀尖端面上方，用<strong>紫色点线</strong>绘出刀尖沿同一圆弧还可继续延伸而不切深球道底的轨迹，并用紫色倒三角 <code>▼</code> 标出极限 <strong><code>刀尖最多延伸至 z 11.093</code></strong>！</li>
 </ul>
 </li>
+<li><strong>切入角 <code>β</code> 线与左侧角度弧标注</strong>（v2.1.0 新增）：<ul>
+<li>在虚拟钢球中心左侧绘出灰色圆弧与 <code>β=36°</code>（或实际切入角）角度标注，避开右侧圆弧半径 <code>R</code> 标注箭头，读图更清晰。</li>
+</ul>
+</li>
 <li><strong>刀柄侧立体圆柱段示意</strong>：在圆弧下端接刀柄处，以<strong>浅绿色立体圆柱（旁注 <code>圆柱段（接刀柄）</code>）</strong>直观绘出圆柱段。</li>
 </ul>
 <h3 id="2-右上图：刀具切出的球道，钢球按实际落座【实际值】">2. 右上图：<code>...刀具切出的球道，钢球按实际落座【实际值】</code></h3>
 <ul>
 <li>将取整后的圆弧近似刀具沿球道运动包络切出实际球道（<strong>绿色虚线</strong>），与理论设计截面（<strong>蓝色实线</strong>）叠加对比；</li>
-<li><strong>钢球实际落座四项检验</strong>：把直径为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">D_w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 的钢球放入切出球道（有 <code>法向余量</code> 时先退回余量还原成品边界），标出 <strong><code>实际接触角 41.90°</code></strong>、<strong><code>实际接触点</code></strong> 与 <strong><code>实际跨距 13.253</code></strong>，右上角核对框汇总 <strong><code>实际接触角</code></strong>、<strong><code>实际接触角跨距</code></strong>、<strong><code>实际顶隙</code></strong>、<strong><code>实际 PCD 62.4685</code></strong> 全部为绿色 <strong><code>OK</code></strong>（超限变红 <code>超出!</code>）。</li>
+<li><strong>钢球实际落座四项检验</strong>：把直径为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>w</mi></msub></mrow><annotation encoding="application/x-tex">D_w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 的钢球放入切出球道（有 <code>法向余量</code> 时先退回余量还原成品边界），标出 <strong><code>实际接触角 41.89°</code></strong>、<strong><code>实际接触点</code></strong> 与 <strong><code>实际跨距 13.251</code></strong>，右上角核对框汇总 <strong><code>实际接触角</code></strong>、<strong><code>实际接触角跨距</code></strong>、<strong><code>实际顶隙</code></strong>、<strong><code>实际 PCD 62.4685</code></strong> 全部为绿色 <strong><code>OK</code></strong>（超限变红 <code>超出!</code>）。</li>
 <li><em>注：当启用 <code>单圆弧求法 = 按审核优化</code> 时，球道底部中央区域会以浅金色背景标出 <strong><code>球道底：允许适应</code></strong>。</em></li>
 </ul>
 <h3 id="3-左下图：球道底局部放大（纵向夸大）：钢球最低点到切出截面底--实际顶隙（独立子图！）">3. 左下图：<code>球道底局部放大（纵向夸大）：钢球最低点到切出截面底 = 实际顶隙</code>（独立子图！）</h3>
@@ -688,8 +705,8 @@
 <h3 id="4-中下图：切出球道法向偏差--最大侧面偏差--μm--合格超差">4. 中下图：<code>切出球道法向偏差  最大/侧面偏差 ... μm  合格/超差</code></h3>
 <ul>
 <li><strong>横轴 <code>y 横向 (mm)</code></strong>，<strong>纵轴 <code>法向偏差 (μm)，&gt;0 欠切</code></strong>；</li>
-<li><strong>黑色粗实线</strong>：圆弧刀具实际切出的球道与设计截面之间的法向偏差曲线；</li>
-<li><strong>上下两条红色水平虚线</strong>：由高级参数 <strong><code>轮廓度公差</code></strong> 决定的合格公差带（如默认 <code>±10 μm</code> 或 <code>AC10000</code> 的 <code>±50 μm</code>）。黑色曲线在考核区内完全处于两条红虚线之间时，标题显示为<strong>绿色 <code>合格</code></strong>；超出则变为<strong>红色 <code>超差</code></strong>！</li>
+<li><strong>黑色粗实线</strong>：圆弧刀具实际切出的球道与设计截面之间的法向偏差曲线（若出现未切到或偏差超 <code>±2 mm</code> 的截面点，会在零线标红 <strong><code>×</code></strong> 并在图例统计点数）；</li>
+<li><strong>上下两条红色水平虚线</strong>：由高级参数 <strong><code>轮廓度公差</code></strong> 决定的合格公差带（如默认 <code>±10 μm</code> 或 <code>AC10000</code> 的 <code>±50 μm</code>）。黑色曲线在考核区内完全处于两条红虚线之间且无三维过切时，标题显示为<strong>绿色 <code>合格</code></strong>；超出则变为<strong>红色 <code>超差</code></strong>！</li>
 </ul>
 <h3 id="5-右下图：刀具半径差（-−-精确）">5. 右下图：<code>刀具半径差（... − 精确）</code></h3>
 <ul>
@@ -700,15 +717,15 @@
 <h2 id="二、三种典型圆弧近似场景对比">二、三种典型圆弧近似场景对比</h2>
 <ol>
 <li><strong>椭圆 / 点表截面 + 单圆弧（<code>圆弧段数 = 1, 拟合精确廓形</code>）</strong>：<ul>
-<li>如本页顶部大图所示，1 段圆弧即可使球道最大偏差低至 <strong><code>3.78 μm</code></strong>，右上角实际落座四项（含实际 PCD）全部绿色 <code>OK</code>，中下图显示绿色 <code>合格</code>。</li>
+<li>如本页顶部大图所示，1 段圆弧即可使球道最大偏差低至 <strong><code>3.75 μm</code></strong>，右上角实际落座四项（含实际 PCD）全部绿色 <code>OK</code>，中下图显示绿色 <code>合格</code>。</li>
 </ul>
 </li>
 <li><strong>双圆弧（尖底）截面 + 多段相切圆弧（<code>圆弧段数 = 3</code>）</strong>：<ul>
-<li>将 <code>圆弧段数</code> 设为 <code>3</code> 段后，2 段外凸圆弧 + 1 段内凹圆弧完美贴合拐点，全截面偏差仅 <strong><code>6.58 μm</code></strong>，实际落座四项全部绿色 <code>OK</code>（详见 <strong><a href="../8_workflows_cases/case3_gothic.html">8.3 案例三</a></strong>）。</li>
+<li>将 <code>圆弧段数</code> 设为 <code>3</code> 段后，2 段外凸圆弧 + 1 段内凹圆弧完美贴合拐点，全截面偏差仅 <strong><code>5.58 μm</code></strong>，实际落座四项全部绿色 <code>OK</code>（详见 <strong><a href="../8_workflows_cases/case3_gothic.html">8.3 案例三</a></strong>）。</li>
 </ul>
 </li>
 <li><strong>双圆弧（尖底）截面 + 单圆弧按审核优化（<code>圆弧段数 = 1, 按审核优化</code>）</strong>：<ul>
-<li>必须用 1 段单圆弧加工双圆弧图纸且允许球道底从尖底适应为圆底时，选用 <code>按审核优化</code>，球道底以浅金色标示 <code>允许适应</code>，<code>AC10000</code> 侧面工作区偏差仅 <strong><code>6.15 μm</code></strong> 且全部落座审核项均绿色 <strong><code>OK</code></strong>！</li>
+<li>必须用 1 段单圆弧加工双圆弧图纸且允许球道底从尖底适应为圆底时，选用 <code>按审核优化</code>，球道底以浅金色标示 <code>允许适应</code>，<code>AC10000</code> 侧面工作区偏差仅 <strong><code>6.25 μm</code></strong> 且全部落座审核项均绿色 <strong><code>OK</code></strong>！</li>
 </ul>
 </li>
 </ol>
@@ -739,12 +756,12 @@
 
             
                 
-                <a href="tab5_sim.html" class="navigation navigation-prev " aria-label="Previous page: 精确刀具反向仿真">
+                <a href="tab1_tool.html" class="navigation navigation-prev " aria-label="Previous page: 精确刀具">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
                 
-                <a href="tab7_scene3d.html" class="navigation navigation-next " aria-label="Next page: 三维演示">
+                <a href="tab2_section.html" class="navigation navigation-next " aria-label="Next page: 球道截面">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -755,7 +772,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"圆弧近似刀具","level":"1.6.6","depth":2,"next":{"title":"三维演示","level":"1.6.7","depth":2,"path":"5_tabs_charts/tab7_scene3d.md","ref":"5_tabs_charts/tab7_scene3d.md","articles":[]},"previous":{"title":"精确刀具反向仿真","level":"1.6.5","depth":2,"path":"5_tabs_charts/tab5_sim.md","ref":"5_tabs_charts/tab5_sim.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"5_tabs_charts/tab6_arc.md","mtime":"2026-12-16T03:37:11.343Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-16T03:37:23.403Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"圆弧刀具","level":"1.6.2","depth":2,"next":{"title":"球道截面","level":"1.6.3","depth":2,"path":"5_tabs_charts/tab2_section.md","ref":"5_tabs_charts/tab2_section.md","articles":[]},"previous":{"title":"精确刀具","level":"1.6.1","depth":2,"path":"5_tabs_charts/tab1_tool.md","ref":"5_tabs_charts/tab1_tool.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"TrackForm User Guide","language":"zh-hans","gitbook":"*","description":"TrackForm 等速万向节球道成型刀具设计软件完整用户指南"},"file":{"path":"5_tabs_charts/tab6_arc.md","mtime":"2026-12-21T06:20:20.621Z","type":"markdown"},"gitbook":{"version":"6.2.6","time":"2026-12-21T06:20:34.306Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
