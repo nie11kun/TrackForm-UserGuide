@@ -68,19 +68,20 @@ $RECYCLE.BIN/
 *.swo
 *~
 
-### Promo Video (generated meshes, audio, renders, QA & copied assets) ###
-promo-video/data/*.bin
-promo-video/data/*.wav
-promo-video/data/*.mp3
-promo-video/data/*_meta.json
-promo-video/data/curves_data.json
-promo-video/data/timeline.json
-promo-video/data/_audio_tmp/
-promo-video/data/_qa/
-promo-video/data/_render_chunks/
-promo-video/app/fonts/
-promo-video/app/assets/
-promo-video/output/*.mp4
-promo-video/output/*.mov
-promo-video/output/*.png
+### Promo Videos (shared deps/fonts & generated meshes, audio, renders, QA) ###
+promo-videos/node_modules/
+promo-videos/shared/fonts/
+promo-videos/*/data/*.bin
+promo-videos/*/data/*.wav
+promo-videos/*/data/*.mp3
+promo-videos/*/data/*_meta.json
+promo-videos/*/data/curves_data.json
+promo-videos/*/data/timeline*.json
+promo-videos/*/data/_audio_tmp*/
+promo-videos/*/data/_qa/
+promo-videos/*/data/_render_chunks*/
+promo-videos/*/app/assets/
+promo-videos/*/output/*.mp4
+promo-videos/*/output/*.mov
+promo-videos/*/output/*.png
 
