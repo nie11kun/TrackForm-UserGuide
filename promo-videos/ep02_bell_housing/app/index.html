@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>TrackForm EP02 · Bell Housing Form Cutter 3D</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../node_modules/three/build/three.module.js",
+        "three/addons/": "../../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <canvas id="hud2d" width="1080" height="1920"></canvas>
+
+    <!-- Minimalist Top Progress + Whisper-light Chapter Tag -->
+    <div id="topHud">
+      <div id="chapterTrack"></div>
+      <div id="actKicker"></div>
+    </div>
+
+    <!-- Pure-Content Minimal Finale Lockup -->
+    <div id="finaleOverlay">
+      <div class="finale-cn">钟形壳 · 深腔球道成型刀具设计</div>
+      <div class="finale-tags">
+        <span>防干涉验算</span>
+        <span class="dot">·</span>
+        <span>0.82 μm</span>
+        <span class="dot">·</span>
+        <span>加工直出</span>
+      </div>
+      <div class="finale-cta">欢迎评论区交流钟形壳加工与成型刀设计</div>
+    </div>
+
+    <!-- Safe-zone Subtitle Pill (y = 1432px) -->
+    <div id="subtitleWrap">
+      <div id="subtitlePill"></div>
+    </div>
+
+    <div id="previewBar" hidden>
+      <button id="btnPlay">Play</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" />
+      <span id="timeReadout">0.00s</span>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

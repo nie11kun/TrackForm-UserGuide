@@ -16,8 +16,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT_DIR = os.path.join(ROOT, "output")
-FONT_CN = os.path.join(ROOT, "app", "fonts", "NotoSansSC-VF.ttf")
-FONT_EN = os.path.join(ROOT, "app", "fonts", "bahnschrift.ttf")
+FONT_CN = os.path.abspath(os.path.join(ROOT, "..", "shared", "fonts", "NotoSansSC-VF.ttf"))
+FONT_EN = os.path.abspath(os.path.join(ROOT, "..", "shared", "fonts", "bahnschrift.ttf"))
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -26,7 +26,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def start_server():
-    handler = functools.partial(QuietHandler, directory=ROOT)
+    handler = functools.partial(QuietHandler, directory=os.path.abspath(os.path.join(ROOT, "..")))
     httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
     port = httpd.server_address[1]
     th = threading.Thread(target=httpd.serve_forever, daemon=True)
@@ -36,7 +36,7 @@ def start_server():
 
 def capture_hero_bg() -> Image.Image:
     httpd, port = start_server()
-    url = f"http://127.0.0.1:{port}/app/index.html"
+    url = f"http://127.0.0.1:{port}/ep01_inner_race/app/index.html"
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(

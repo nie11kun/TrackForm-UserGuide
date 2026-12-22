@@ -22,7 +22,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def start_server():
-    handler = functools.partial(QuietHandler, directory=ROOT)
+    handler = functools.partial(QuietHandler, directory=os.path.abspath(os.path.join(ROOT, "..")))
     httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
     port = httpd.server_address[1]
     th = threading.Thread(target=httpd.serve_forever, daemon=True)
@@ -55,7 +55,7 @@ def main():
     acts = {a["id"]: a for a in tl["acts"]}
 
     httpd, port = start_server()
-    url = f"http://127.0.0.1:{port}/app/index.html"
+    url = f"http://127.0.0.1:{port}/ep01_inner_race/app/index.html"
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(

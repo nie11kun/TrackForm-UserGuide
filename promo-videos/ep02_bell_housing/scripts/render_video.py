@@ -1,4 +1,4 @@
-"""Render all 5460 frames (1080x1920 @ 60fps) on RTX 5090 Laptop GPU via Playwright
+"""Render all frames (1080x1920 @ 60fps) for Ep 02 Bell Housing on GPU via Playwright
 and encode with hardware h264_nvenc + mastered 48kHz stereo audio.
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ from concurrent.futures import ProcessPoolExecutor
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SERVE_ROOT = os.path.abspath(os.path.join(ROOT, ".."))
 OUT_DIR = os.path.join(ROOT, "output")
 TMP_DIR = os.path.join(ROOT, "data", "_render_chunks")
 
@@ -28,7 +29,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def start_server():
-    handler = functools.partial(QuietHandler, directory=ROOT)
+    handler = functools.partial(QuietHandler, directory=SERVE_ROOT)
     httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
     port = httpd.server_address[1]
     th = threading.Thread(target=httpd.serve_forever, daemon=True)
@@ -38,7 +39,7 @@ def start_server():
 
 def render_chunk(args):
     chunk_idx, start_f, end_f, port, fps, chunk_path = args
-    url = f"http://127.0.0.1:{port}/app/index.html"
+    url = f"http://127.0.0.1:{port}/ep02_bell_housing/app/index.html"
     ff_cmd = [
         "ffmpeg", "-y", "-loglevel", "error",
         "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(fps), "-i", "-",
@@ -101,13 +102,13 @@ def main():
     total_frames = int(tl["totalFrames"])
     fps = int(tl["fps"])
     audio_path = os.path.join(ROOT, "data", "master_audio.wav")
-    final_mp4 = os.path.join(OUT_DIR, "TrackForm_Promo_9x16.mp4")
+    final_mp4 = os.path.join(OUT_DIR, "TrackForm_EP02_BellHousing_9x16.mp4")
 
     os.makedirs(OUT_DIR, exist_ok=True)
     os.makedirs(TMP_DIR, exist_ok=True)
 
     httpd, port = start_server()
-    print(f"=== RTX 5090 Rendering {total_frames} frames @ {fps}fps using {workers} GPU worker(s) ===")
+    print(f"=== Rendering EP02 {total_frames} frames @ {fps}fps using {workers} GPU worker(s) ===")
     t0 = time.perf_counter()
 
     try:
@@ -132,7 +133,7 @@ def main():
         for cp in chunk_paths:
             f.write(f"file '{cp.replace(os.sep, '/')}'\n")
 
-    print("=== Muxing RTX 5090 NVENC video + mastered audio ===")
+    print("=== Muxing NVENC video + mastered audio ===")
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "warning",

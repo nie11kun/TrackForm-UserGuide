@@ -25,7 +25,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def start_server():
-    handler = functools.partial(QuietHandler, directory=ROOT)
+    handler = functools.partial(QuietHandler, directory=os.path.abspath(os.path.join(ROOT, "..")))
     httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), handler)
     port = httpd.server_address[1]
     th = threading.Thread(target=httpd.serve_forever, daemon=True)
@@ -55,7 +55,7 @@ def main():
             samples.append((f"{a['id']}@{fr:.2f}", round(t, 3)))
 
     httpd, port = start_server()
-    url = f"http://127.0.0.1:{port}/app/index.html"
+    url = f"http://127.0.0.1:{port}/ep01_inner_race/app/index.html"
     errors = []
     imgs = []
 

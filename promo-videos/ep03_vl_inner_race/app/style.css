@@ -1,0 +1,233 @@
+@font-face {
+  font-family: "NotoSansSC";
+  src: url("../../shared/fonts/NotoSansSC-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Bahnschrift";
+  src: url("../../shared/fonts/bahnschrift.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #182638;
+  color: #f8fbff;
+  font-family: "NotoSansSC", "Bahnschrift", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #182638;
+}
+
+#gl, #hud2d {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  display: block;
+}
+
+#hud2d {
+  pointer-events: none;
+  z-index: 4;
+}
+
+#topHud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 152px 48px 16px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#chapterTrack {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.chap-seg {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(226, 238, 255, 0.28);
+  overflow: hidden;
+}
+
+.chap-seg-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #e0f2fe);
+  box-shadow: 0 0 10px rgba(125, 211, 252, 0.65);
+}
+
+#actKicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(15, 28, 46, 0.74);
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  box-shadow: 0 4px 16px rgba(10, 22, 38, 0.28);
+  color: #e0f2fe;
+  font-family: "Bahnschrift", "NotoSansSC", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Shifted strictly clear of Douyin right-side UI column (x >= 905px) */
+#finaleOverlay {
+  position: absolute;
+  top: 1000px;
+  left: 44px;
+  right: 192px;
+  padding: 24px 18px;
+  border-radius: 26px;
+  background: rgba(15, 28, 46, 0.78);
+  border: 1.8px solid rgba(125, 211, 252, 0.50);
+  box-shadow: 0 10px 30px rgba(8, 18, 32, 0.42);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.finale-cn {
+  font-size: 42px;
+  font-weight: 850;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.finale-choices {
+  margin-top: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.choice-pill {
+  padding: 12px 24px;
+  border-radius: 16px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.choice-pill.c1 {
+  background: rgba(245, 158, 11, 0.24);
+  border: 2px solid rgba(251, 191, 36, 0.85);
+  color: #fde68a;
+}
+
+.choice-pill.c3 {
+  background: rgba(16, 185, 129, 0.28);
+  border: 2px solid rgba(52, 211, 153, 0.90);
+  color: #a7f3d0;
+}
+
+.finale-sub {
+  margin-top: 18px;
+  font-size: 23px;
+  font-weight: 600;
+  color: #bae6fd;
+  letter-spacing: 0.03em;
+}
+
+/* Strictly inside Douyin safe zone: left 36px, right 184px (x <= 896px), above caption bar */
+#subtitleWrap {
+  position: absolute;
+  top: 1384px;
+  left: 36px;
+  right: 184px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#subtitlePill {
+  display: inline-block;
+  max-width: 850px;
+  padding: 11px 26px;
+  border-radius: 18px;
+  background: rgba(15, 28, 46, 0.82);
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  box-shadow: 0 8px 26px rgba(10, 22, 38, 0.38);
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(8, 18, 32, 0.65);
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+#previewBar {
+  position: absolute;
+  bottom: 24px;
+  left: 32px;
+  right: 32px;
+  z-index: 30;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 18px;
+  background: rgba(15, 28, 46, 0.92);
+  border-radius: 14px;
+  border: 1px solid rgba(186, 230, 253, 0.38);
+}
+
+#previewBar[hidden] {
+  display: none;
+}
+
+#previewBar button {
+  padding: 8px 18px;
+  font-size: 20px;
+  border-radius: 8px;
+  border: none;
+  background: #0284c7;
+  color: white;
+  cursor: pointer;
+}
+
+#previewBar input {
+  flex: 1;
+}
+
+#timeReadout {
+  font-family: "Bahnschrift", monospace;
+  font-size: 22px;
+  min-width: 90px;
+  text-align: right;
+}
