@@ -12,6 +12,7 @@
 | 第 2 期（完整版 · 视频号） | `ep02_bell_housing/` | **钟形壳（固定节外圈）** | `AC2600i_钟形壳_参数.json` | 明亮宽容度 HDR 影棚（99.35s / 7 幕） | `ep02_bell_housing/output/TrackForm_EP02_BellHousing_9x16.mp4` |
 | 第 2 期（抖音爆款精剪版） | `ep02_bell_housing/` | **钟形壳 · 撞刀钩子 + 独立刀型展示** | `AC2600i_钟形壳_参数.json` | 明亮宽容度 + 多机位 + 抖音安全区（57.70s / 6 幕） | `ep02_bell_housing/output/TrackForm_EP02_BellHousing_Douyin_9x16.mp4` |
 | 第 3 期（抖音标准版） | `ep03_vl_inner_race/` | **星形套（VL 斜球道）· 截刀悬念视角** | `VL10000A_星型套_参数.json` | 明亮宽容度 + 8 机位 + 20mm 激光截断钩子 + 独立刀型（59.83s / 6 幕） | `ep03_vl_inner_race/output/TrackForm_EP03_VLInnerRace_9x16.mp4` |
+| 第 4 期（抖音标准版） | `ep04_vl_outer_race/` | **斜筒形壳（VL 斜球道）· 36° 咬死反转** | `EVL12508M.0F2-1_斜筒形壳_参数.json` | 明亮宽容度 + 15 机位快切 + 36° 咬死钩子 + 独立单圆弧刀型（57.89s / 6 幕） | `ep04_vl_outer_race/output/TrackForm_EP04_VLOuterRace_9x16.mp4` |
 
 ## 共享资源
 
