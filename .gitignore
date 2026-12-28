@@ -85,3 +85,15 @@ promo-videos/*/output/*.mp4
 promo-videos/*/output/*.mov
 promo-videos/*/output/*.png
 
+### Blender Promo Videos (*_blender/) ###
+promo-videos/*_blender/render/
+promo-videos/*_blender/output/*.mp4
+promo-videos/*_blender/output/*.png
+promo-videos/*_blender/audio/
+promo-videos/*_blender/music/*.mp3
+promo-videos/*_blender/scenes/
+promo-videos/*_blender/data.npz
+promo-videos/*_blender/facts.json
+promo-videos/*_blender/timeline.json
+promo-videos/*_blender/subs.ass
+
